@@ -103,8 +103,7 @@ void Prefs::RegisterProfilePrefsForMigration(PrefRegistrySimple* registry) {
   registry->RegisterTimePref(kSyncLatestRecordTime, base::Time());
   registry->RegisterTimePref(kSyncLatestDeviceRecordTime, base::Time());
   registry->RegisterTimePref(kSyncLastFetchTime, base::Time());
-  registry->RegisterTimePref(kSyncLastCompactTimeBookmarks,
-                             base::Time());
+  registry->RegisterTimePref(kSyncLastCompactTimeBookmarks, base::Time());
   registry->RegisterStringPref(kSyncDeviceList, std::string());
   registry->RegisterStringPref(kSyncApiVersion, std::string("0"));
   registry->RegisterIntegerPref(kSyncMigrateBookmarksVersion, 0);

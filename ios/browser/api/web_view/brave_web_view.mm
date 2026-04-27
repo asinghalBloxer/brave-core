@@ -29,6 +29,7 @@
 #include "brave/ios/browser/brave_search/brave_search_ad_results_javascript_feature.h"
 #include "brave/ios/browser/brave_search/brave_search_make_default_tab_helper.h"
 #include "brave/ios/browser/brave_search/brave_search_make_default_tab_helper_bridge.h"
+#include "brave/ios/browser/brave_shields/request_blocking/request_blocking_tab_helper.h"
 #include "brave/ios/browser/brave_talk/brave_talk_tab_helper_bridge.h"
 #include "brave/ios/browser/favicon/brave_ios_web_favicon_driver.h"
 #include "brave/ios/browser/serp_metrics/serp_metrics_tab_helper.h"
@@ -409,6 +410,8 @@ class FaviconDriverObserver : public favicon::FaviconDriverObserver {
             profile->GetOriginalProfile(), ServiceAccessType::IMPLICIT_ACCESS));
 
     youtube::YouTubeNetworkChangeObserver::CreateForWebState(self.webState);
+
+    RequestBlockingTabHelper::CreateForWebState(self.webState);
   }
 }
 
@@ -770,6 +773,14 @@ class FaviconDriverObserver : public favicon::FaviconDriverObserver {
           BraveSearchMakeDefaultTabHelper::FromWebState(self.webState)) {
     tab_helper->SetBridge(braveSearchHelper);
   }
+}
+
+@end
+
+@implementation BraveWebView (RequestBlocking)
+
+- (void)setRequestBlockingDelegate:(id<RequestBlockingDelegate>)delegate {
+  RequestBlockingTabHelper::FromWebState(self.webState)->SetDelegate(delegate);
 }
 
 @end

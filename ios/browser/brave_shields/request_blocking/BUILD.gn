@@ -7,8 +7,11 @@ import("//ios/web/public/js_messaging/optimize_ts.gni")
 
 source_set("request_blocking") {
   sources = [
+    "request_blocking_delegate.h",
     "request_blocking_javascript_feature.h",
     "request_blocking_javascript_feature.mm",
+    "request_blocking_tab_helper.h",
+    "request_blocking_tab_helper.mm",
   ]
   deps = [
     ":request_blocking_js",

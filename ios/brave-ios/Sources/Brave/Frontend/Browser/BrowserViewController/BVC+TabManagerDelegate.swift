@@ -88,6 +88,31 @@ extension BrowserViewController: TabManagerDelegate {
     // When `BraveShieldsTabHelper+TabPolicyDecider` is moved to `BraveShields` target,
     // we should add it as a policy decider at initialization.
     tab.addPolicyDecider(braveShieldsHelper)
+    tab.requestBlockingTabHelper = .init(
+      tab: tab,
+      shouldBlock: {
+        [weak tab]
+        requestURL,
+        sourceURL,
+        resourceType in
+        guard let tab,
+          let resourceType = AdblockEngine.ResourceType(rawValue: resourceType),
+          let adblockMode = tab.braveShieldsHelper?.shieldLevel(
+            for: sourceURL,
+            considerAllShieldsOption: true
+          ).adBlockMode
+        else {
+          return false
+        }
+        return await AdBlockGroupsManager.shared.shouldBlock(
+          requestURL: requestURL,
+          sourceURL: sourceURL,
+          resourceType: resourceType,
+          isAdBlockEnabled: adblockMode.shieldLevel.isEnabled,
+          isAdBlockModeAggressive: adblockMode.shieldLevel.isAggressive
+        )
+      }
+    )
     tab.logins = .init(tab: tab, passwordAPI: profileController.passwordAPI)
     tab.nightMode = .init(tab: tab)
 

@@ -230,8 +230,7 @@ bool PolkadotWalletService::IsPolkadotChain(std::string_view chain_id) {
   if (!network) {
     return false;
   }
-  return std::ranges::contains(network->supported_keyrings,
-                               mojom::KeyringId::kPolkadotMainnet);
+  return true;
 }
 
 void PolkadotWalletService::OnGenerateSignedTransfer(

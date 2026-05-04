@@ -89,9 +89,10 @@ constexpr auto kChainSubdomains =
             {mojom::kAcalaMainnet, "acala-mainnet"},
             {mojom::kMoonbeamMainnet, "moonbeam-mainnet"},
             {mojom::kBifrostMainnet, "bifrost-mainnet"},
+            {mojom::kAssetHubMainnet, "asset-hub-mainnet"},
             // Polkadot testnet chains.
             {mojom::kPolkadotTestnet, "polkadot-westend"},
-            {mojom::kAssetsHubTestnet, "assets-hub-testnet"},
+            {mojom::kAssetHubTestnet, "asset-hub-testnet"},
             {mojom::kCollectivesTestnet, "collectives-testnet"},
         },
         CaseInsensitiveCompare());
@@ -643,14 +644,24 @@ GURL BifrostMainnetRpcUrl() {
   return GetURLForKnownChainId(mojom::kBifrostMainnet).value();
 }
 
-GURL AssetHubTestnetRpcUrl() {
+GURL AssetHubMainnetRpcUrl() {
   auto switch_url =
       GURL(base::CommandLine::ForCurrentProcess()->GetSwitchValueASCII(
-          switches::kAssetsHubTestnetRpcUrl));
+          switches::kAssetHubMainnetRpcUrl));
   if (switch_url.is_valid()) {
     return switch_url;
   }
-  return GetURLForKnownChainId(mojom::kAssetsHubTestnet).value();
+  return GetURLForKnownChainId(mojom::kAssetHubMainnet).value();
+}
+
+GURL AssetHubTestnetRpcUrl() {
+  auto switch_url =
+      GURL(base::CommandLine::ForCurrentProcess()->GetSwitchValueASCII(
+          switches::kAssetHubTestnetRpcUrl));
+  if (switch_url.is_valid()) {
+    return switch_url;
+  }
+  return GetURLForKnownChainId(mojom::kAssetHubTestnet).value();
 }
 
 GURL CollectivesTestnetRpcUrl() {
@@ -852,6 +863,24 @@ const mojom::NetworkInfo* GetBifrostMainnet() {
   return network_info.get();
 }
 
+const mojom::NetworkInfo* GetAssetHubMainnet() {
+  const auto coin = mojom::CoinType::DOT;
+  const auto* chain_id = mojom::kAssetHubMainnet;
+  static base::NoDestructor<mojom::NetworkInfo> network_info(
+      {chain_id,
+       "Asset Hub Mainnet",
+       {"https://assethub-polkadot.subscan.io/"},
+       {},
+       0,
+       {AssetHubMainnetRpcUrl()},
+       "DOT",
+       "Polkadot",
+       10,
+       coin,
+       GetSupportedKeyringsForKnownNetwork(coin, chain_id)});
+  return network_info.get();
+}
+
 const mojom::NetworkInfo* GetPolkadotTestnet() {
   const auto coin = mojom::CoinType::DOT;
   const auto* chain_id = mojom::kPolkadotTestnet;
@@ -864,25 +893,25 @@ const mojom::NetworkInfo* GetPolkadotTestnet() {
        0,
        {PolkadotTestnetRpcUrl()},
        "WND",
-       "Polkadot",
+       "Westend",
        12,
        coin,
        GetSupportedKeyringsForKnownNetwork(coin, chain_id)});
   return network_info.get();
 }
 
-const mojom::NetworkInfo* GetAssetsHubTestnet() {
+const mojom::NetworkInfo* GetAssetHubTestnet() {
   const auto coin = mojom::CoinType::DOT;
-  const auto* chain_id = mojom::kAssetsHubTestnet;
+  const auto* chain_id = mojom::kAssetHubTestnet;
   static base::NoDestructor<mojom::NetworkInfo> network_info(
       {chain_id,
-       "Assets Hub Testnet",
+       "Asset Hub Testnet",
        {"https://assets-hub.subscan.io/"},
        {},
        0,
        {AssetHubTestnetRpcUrl()},
        "AUSD",
-       "Assets Hub",
+       "Asset Hub Westend",
        12,
        coin,
        GetSupportedKeyringsForKnownNetwork(coin, chain_id)});
@@ -944,8 +973,9 @@ const std::vector<const mojom::NetworkInfo*>& GetKnownPolkadotNetworks() {
       GetAcalaMainnet(),
       GetMoonbeamMainnet(),
       GetBifrostMainnet(),
+      GetAssetHubMainnet(),
       GetPolkadotTestnet(),
-      GetAssetsHubTestnet(),
+      GetAssetHubTestnet(),
       GetCollectivesTestnet(),
       // clang-format on
   });

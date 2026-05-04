@@ -391,7 +391,7 @@ TEST(CommonUtils, IsPolkadotImportKeyring) {
   }
 }
 
-TEST(CommonUtils, IsPolkadotNetwork) {
+TEST(CommonUtils, IsPolkadotRelayNetwork) {
   EXPECT_TRUE(IsPolkadotRelayNetwork(mojom::kPolkadotMainnet));
   EXPECT_TRUE(IsPolkadotRelayNetwork(mojom::kPolkadotTestnet));
 
@@ -565,6 +565,14 @@ TEST(CommonUtils, GetEnabledKeyrings) {
   static_assert(AllKeyringsTested<14>());
 }
 
+TEST(CommonUtils, GetPolkadotKeyrings) {
+  EXPECT_THAT(GetPolkadotKeyrings(),
+              ElementsAreArray({mojom::KeyringId::kPolkadotMainnet,
+                                mojom::KeyringId::kPolkadotTestnet,
+                                mojom::KeyringId::kPolkadotImport,
+                                mojom::KeyringId::kPolkadotImportTestnet}));
+}
+
 TEST(CommonUtils, GetSupportedKeyringsForKnownNetwork) {
   EXPECT_THAT(GetSupportedKeyringsForKnownNetwork(mojom::CoinType::ETH,
                                                   mojom::kMainnetChainId),
@@ -637,11 +645,15 @@ TEST(CommonUtils, GetSupportedKeyringsForKnownNetwork) {
               ElementsAreArray({mojom::KeyringId::kPolkadotMainnet,
                                 mojom::KeyringId::kPolkadotImport}));
   EXPECT_THAT(GetSupportedKeyringsForKnownNetwork(mojom::CoinType::DOT,
+                                                  mojom::kAssetHubMainnet),
+              ElementsAreArray({mojom::KeyringId::kPolkadotMainnet,
+                                mojom::KeyringId::kPolkadotImport}));
+  EXPECT_THAT(GetSupportedKeyringsForKnownNetwork(mojom::CoinType::DOT,
                                                   mojom::kPolkadotTestnet),
               ElementsAreArray({mojom::KeyringId::kPolkadotTestnet,
                                 mojom::KeyringId::kPolkadotImportTestnet}));
   EXPECT_THAT(GetSupportedKeyringsForKnownNetwork(mojom::CoinType::DOT,
-                                                  mojom::kAssetsHubTestnet),
+                                                  mojom::kAssetHubTestnet),
               ElementsAreArray({mojom::KeyringId::kPolkadotTestnet,
                                 mojom::KeyringId::kPolkadotImportTestnet}));
 

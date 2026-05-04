@@ -179,7 +179,7 @@ export class BaseQueryCache {
               })
               .toString()
 
-            // TODO(cypt4): Validate by keyring id instead of chain id.
+            // TODO(https://github.com/brave/brave-browser/issues/55218): Validate by keyring id instead of chain id.
             if (SupportedTestNetworks.includes(chainId)) {
               testnetIds.push(networkId)
             } else {

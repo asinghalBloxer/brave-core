@@ -356,6 +356,31 @@ TEST_F(PolkadotWalletServiceUnitTest, ConcurrentChainNameFetches) {
   task_environment_.RunUntilQuit();
 }
 
+TEST_F(PolkadotWalletServiceUnitTest, IsPolkadotChain) {
+  auto polkadot_wallet_service = std::make_unique<PolkadotWalletService>(
+      *keyring_service_, *network_manager_, prefs_,
+      url_loader_factory_.GetSafeWeakWrapper());
+
+  // Known Polkadot chains.
+  EXPECT_TRUE(
+      polkadot_wallet_service->IsPolkadotChain(mojom::kPolkadotMainnet));
+  EXPECT_TRUE(
+      polkadot_wallet_service->IsPolkadotChain(mojom::kPolkadotTestnet));
+
+  // Custom DOT chain should also be considered Polkadot.
+  auto custom_dot_chain = network_manager_->GetKnownChain(
+      mojom::kPolkadotMainnet, mojom::CoinType::DOT);
+  ASSERT_TRUE(custom_dot_chain);
+  custom_dot_chain->chain_id = "custom_dot_chain";
+  network_manager_->AddCustomNetwork(*custom_dot_chain);
+  EXPECT_TRUE(polkadot_wallet_service->IsPolkadotChain("custom_dot_chain"));
+
+  // Non-Polkadot / unknown chains.
+  EXPECT_FALSE(
+      polkadot_wallet_service->IsPolkadotChain(mojom::kMainnetChainId));
+  EXPECT_FALSE(polkadot_wallet_service->IsPolkadotChain("unknown_chain"));
+}
+
 TEST_F(PolkadotWalletServiceUnitTest, GetCompatibleNetworks) {
   auto polkadot_wallet_service = std::make_unique<PolkadotWalletService>(
       *keyring_service_, *network_manager_, prefs_,
@@ -375,11 +400,12 @@ TEST_F(PolkadotWalletServiceUnitTest, GetCompatibleNetworks) {
 
     auto networks = future.Take();
     ASSERT_TRUE(networks.has_value());
-    EXPECT_EQ(networks->size(), 4u);
+    EXPECT_EQ(networks->size(), 5u);
     EXPECT_EQ(networks->at(0)->chain_id, mojom::kPolkadotMainnet);
     EXPECT_EQ(networks->at(1)->chain_id, mojom::kAcalaMainnet);
     EXPECT_EQ(networks->at(2)->chain_id, mojom::kMoonbeamMainnet);
     EXPECT_EQ(networks->at(3)->chain_id, mojom::kBifrostMainnet);
+    EXPECT_EQ(networks->at(4)->chain_id, mojom::kAssetHubMainnet);
     EXPECT_EQ(networks->at(0)->coin, mojom::CoinType::DOT);
   }
 
@@ -395,10 +421,11 @@ TEST_F(PolkadotWalletServiceUnitTest, GetCompatibleNetworks) {
 
     auto networks = future.Take();
     ASSERT_TRUE(networks.has_value());
-    EXPECT_EQ(networks->size(), 3u);
+    EXPECT_EQ(networks->size(), 4u);
     EXPECT_EQ(networks->at(0)->chain_id, mojom::kAcalaMainnet);
     EXPECT_EQ(networks->at(1)->chain_id, mojom::kMoonbeamMainnet);
     EXPECT_EQ(networks->at(2)->chain_id, mojom::kBifrostMainnet);
+    EXPECT_EQ(networks->at(3)->chain_id, mojom::kAssetHubMainnet);
   }
 
   // Compatible networks for testnet account.

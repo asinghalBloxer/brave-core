@@ -36,7 +36,8 @@ PolkadotTxManager::PolkadotTxManager(
           std::make_unique<PolkadotTxStateManager>(tx_storage,
                                                    account_resolver_delegate),
           std::make_unique<PolkadotBlockTracker>(
-              *polkadot_wallet_service.GetPolkadotRpc()),
+              *polkadot_wallet_service.GetPolkadotRpc(),
+              polkadot_wallet_service),
           tx_service,
           keyring_service),
       polkadot_wallet_service_(polkadot_wallet_service) {

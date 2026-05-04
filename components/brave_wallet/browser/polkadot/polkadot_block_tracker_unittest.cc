@@ -17,6 +17,7 @@
 #include "brave/components/brave_wallet/browser/network_manager.h"
 #include "brave/components/brave_wallet/browser/polkadot/polkadot_substrate_rpc.h"
 #include "brave/components/brave_wallet/browser/polkadot/polkadot_test_utils.h"
+#include "brave/components/brave_wallet/browser/polkadot/polkadot_wallet_service.h"
 #include "brave/components/brave_wallet/browser/pref_names.h"
 #include "brave/components/brave_wallet/common/brave_wallet.mojom.h"
 #include "components/sync_preferences/testing_pref_service_syncable.h"
@@ -66,7 +67,11 @@ class PolkadotBlockTrackerUnitTest : public testing::Test {
     polkadot_mock_rpc_ = std::make_unique<PolkadotMockRpc>(
         &url_loader_factory_, network_manager_.get());
 
-    tracker_ = std::make_unique<PolkadotBlockTracker>(*polkadot_substrate_rpc_);
+    polkadot_wallet_service_ = std::make_unique<PolkadotWalletService>(
+        *keyring_service_, *network_manager_, prefs_,
+        url_loader_factory_.GetSafeWeakWrapper());
+    tracker_ = std::make_unique<PolkadotBlockTracker>(
+        *polkadot_substrate_rpc_, *polkadot_wallet_service_);
   }
 
  protected:
@@ -77,6 +82,7 @@ class PolkadotBlockTrackerUnitTest : public testing::Test {
   std::unique_ptr<NetworkManager> network_manager_;
   std::unique_ptr<KeyringService> keyring_service_;
   std::unique_ptr<PolkadotSubstrateRpc> polkadot_substrate_rpc_;
+  std::unique_ptr<PolkadotWalletService> polkadot_wallet_service_;
   std::unique_ptr<PolkadotMockRpc> polkadot_mock_rpc_;
   std::unique_ptr<PolkadotBlockTracker> tracker_;
 };

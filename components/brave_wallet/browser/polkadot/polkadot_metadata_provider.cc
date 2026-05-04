@@ -58,7 +58,7 @@ void PolkadotMetadataProvider::Init() {
 void PolkadotMetadataProvider::GetChainMetadata(
     std::string_view chain_id,
     GetChainMetadataCallback callback) {
-  DCHECK(network_manager_->GetChain(chain_id, mojom::CoinType::DOT));
+  CHECK(network_manager_->GetChain(chain_id, mojom::CoinType::DOT));
 
   if (const auto* cached_metadata =
           base::FindOrNull(metadata_cache_, chain_id)) {

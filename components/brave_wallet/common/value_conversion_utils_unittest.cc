@@ -195,12 +195,55 @@ TEST(ValueConversionUtilsUnitTest, ValueToNetworkInfoTest) {
         static_cast<int>(mojom::KeyringId::kPolkadotMainnet));
     supported_keyrings.Append(
         static_cast<int>(mojom::KeyringId::kPolkadotImport));
-    supported_keyrings.Append("unexpected_non_int_entry");
+    supported_keyrings.Append(-1);
+    value.GetDict().Set("supportedKeyrings", std::move(supported_keyrings));
+
+    mojom::NetworkInfoPtr chain = ValueToNetworkInfo(value);
+    ASSERT_FALSE(chain);
+  }
+
+  {
+    auto value = base::test::ParseJson(R"({
+      "chainId": "polkadot-mainnet"
+    })");
+    value.GetDict().Set("coin", static_cast<int>(mojom::CoinType::DOT));
+
+    base::ListValue supported_keyrings;
+    supported_keyrings.Append(
+        static_cast<int>(mojom::KeyringId::kPolkadotMainnet));
+    supported_keyrings.Append(9999);
+    value.GetDict().Set("supportedKeyrings", std::move(supported_keyrings));
+
+    mojom::NetworkInfoPtr chain = ValueToNetworkInfo(value);
+    ASSERT_FALSE(chain);
+  }
+
+  {
+    auto value = base::test::ParseJson(R"({
+      "chainId": "polkadot-mainnet"
+    })");
+    value.GetDict().Set("coin", static_cast<int>(mojom::CoinType::DOT));
+    value.GetDict().Set("supportedKeyrings", base::Value(0));
+
+    mojom::NetworkInfoPtr chain = ValueToNetworkInfo(value);
+    ASSERT_FALSE(chain);
+  }
+
+  {
+    auto value = base::test::ParseJson(R"({
+      "chainId": "polkadot-mainnet"
+    })");
+    value.GetDict().Set("coin", static_cast<int>(mojom::CoinType::DOT));
+
+    base::ListValue supported_keyrings;
+    supported_keyrings.Append(
+        static_cast<int>(mojom::KeyringId::kPolkadotMainnet));
+    supported_keyrings.Append(
+        static_cast<int>(mojom::KeyringId::kPolkadotImport));
     value.GetDict().Set("supportedKeyrings", std::move(supported_keyrings));
 
     mojom::NetworkInfoPtr chain = ValueToNetworkInfo(value);
     ASSERT_TRUE(chain);
-    EXPECT_EQ(chain->coin, mojom::CoinType::DOT);
     EXPECT_THAT(chain->supported_keyrings,
                 ElementsAreArray({mojom::KeyringId::kPolkadotMainnet,
                                   mojom::KeyringId::kPolkadotImport}));
@@ -224,8 +267,6 @@ TEST(ValueConversionUtilsUnitTest,
     "chainId": "bitcoin_mainnet",
     "coin": 0
   })");
-
-  value.GetDict().Remove("supportedKeyrings");
 
   mojom::NetworkInfoPtr chain = ValueToNetworkInfo(value);
   ASSERT_TRUE(chain);

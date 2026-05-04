@@ -6,18 +6,21 @@
 #include "brave/components/brave_wallet/browser/polkadot/polkadot_block_tracker.h"
 
 #include "brave/components/brave_wallet/browser/polkadot/polkadot_substrate_rpc.h"
-#include "brave/components/brave_wallet/common/common_utils.h"
+#include "brave/components/brave_wallet/browser/polkadot/polkadot_wallet_service.h"
 
 namespace brave_wallet {
 
-PolkadotBlockTracker::PolkadotBlockTracker(PolkadotSubstrateRpc& polkadot_rpc)
-    : polkadot_rpc_(polkadot_rpc) {}
+PolkadotBlockTracker::PolkadotBlockTracker(
+    PolkadotSubstrateRpc& polkadot_rpc,
+    PolkadotWalletService& polkadot_wallet_service)
+    : polkadot_rpc_(polkadot_rpc),
+      polkadot_wallet_service_(polkadot_wallet_service) {}
 
 PolkadotBlockTracker::~PolkadotBlockTracker() = default;
 
 void PolkadotBlockTracker::Start(const std::string& chain_id,
                                  base::TimeDelta interval) {
-  CHECK(IsPolkadotNetwork(chain_id));
+  CHECK(polkadot_wallet_service_->IsPolkadotChain(chain_id));
 
   auto& timer = timers_[chain_id];
   if (!timer) {

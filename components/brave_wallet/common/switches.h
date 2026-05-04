@@ -39,11 +39,14 @@ inline constexpr char kMoonbeamMainnetRpcUrl[] = "moonbeam-mainnet-rpc-url";
 // Bifrost mainnet rpc endpoint.
 inline constexpr char kBifrostMainnetRpcUrl[] = "bifrost-mainnet-rpc-url";
 
+// Asset Hub mainnet rpc endpoint.
+inline constexpr char kAssetHubMainnetRpcUrl[] = "asset-hub-mainnet-rpc-url";
+
 // Polkadot testnet rpc endpoint.
 inline constexpr char kPolkadotTestnetRpcUrl[] = "polkadot-testnet-rpc-url";
 
-// Assets Hub testnet rpc endpoint.
-inline constexpr char kAssetsHubTestnetRpcUrl[] = "assets-hub-testnet-rpc-url";
+// Asset Hub testnet rpc endpoint.
+inline constexpr char kAssetHubTestnetRpcUrl[] = "asset-hub-testnet-rpc-url";
 
 // Collectives testnet rpc endpoint.
 inline constexpr char kCollectivesTestnetRpcUrl[] =

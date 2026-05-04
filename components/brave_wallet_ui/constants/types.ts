@@ -703,7 +703,7 @@ export const SupportedTestNetworks = [
   BraveWallet.Z_CASH_TESTNET,
   BraveWallet.CARDANO_TESTNET,
   BraveWallet.POLKADOT_TESTNET,
-  BraveWallet.ASSETS_HUB_TESTNET,
+  BraveWallet.ASSET_HUB_TESTNET,
   BraveWallet.COLLECTIVES_TESTNET,
 ]
 

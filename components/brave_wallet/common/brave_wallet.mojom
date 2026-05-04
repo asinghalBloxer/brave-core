@@ -1558,10 +1558,12 @@ const string kMoonbeamMainnet = "moonbeam_mainnet";
 
 const string kBifrostMainnet = "bifrost_mainnet";
 
+const string kAssetHubMainnet = "asset_hub_mainnet";
+
 // Hardcoded Polkadot testnet parachains.
 const string kPolkadotTestnet = "polkadot_testnet";
 
-const string kAssetsHubTestnet = "assets_hub_testnet";
+const string kAssetHubTestnet = "asset_hub_testnet";
 
 const string kCollectivesTestnet = "collectives_testnet";
 

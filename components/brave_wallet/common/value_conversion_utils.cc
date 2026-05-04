@@ -144,11 +144,21 @@ mojom::NetworkInfoPtr ValueToNetworkInfo(const base::Value& value) {
         GetFirstValidChainURLIndex(chain.rpc_endpoints);
   }
 
-  if (const auto* keyringIdsValue =
-          params_dict->FindList("supportedKeyrings")) {
-    for (const auto& entry : *keyringIdsValue) {
+  auto* supportedKeyringsValue = params_dict->Find("supportedKeyrings");
+
+  if (supportedKeyringsValue) {
+    const auto* supportedKeyringIdsListValue =
+        params_dict->FindList("supportedKeyrings");
+    if (!supportedKeyringIdsListValue) {
+      return nullptr;
+    }
+    for (const auto& entry : *supportedKeyringIdsListValue) {
       if (!entry.is_int()) {
-        continue;
+        return nullptr;
+      }
+      if (!mojom::IsKnownEnumValue(
+              static_cast<mojom::KeyringId>(entry.GetInt()))) {
+        return nullptr;
       }
       chain.supported_keyrings.push_back(
           static_cast<mojom::KeyringId>(entry.GetInt()));

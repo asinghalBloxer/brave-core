@@ -449,7 +449,8 @@ void BraveWalletP3A::OnTransactionStatusChanged(
     if (tx_type != mojom::TransactionType::Other) {
       return;
     }
-    // TODO(cypt4): Validate by keyring id instead of chain id.
+    // TODO(https://github.com/brave/brave-browser/issues/55218): Validate by
+    // keyring id instead of chain id.
     if (!count_test_networks && chain_id == mojom::kPolkadotTestnet) {
       return;
     }

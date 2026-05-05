@@ -381,12 +381,31 @@ TEST_F(NetworkManagerUnitTest, GetAllChainsTest) {
   EXPECT_EQ(polkadot_chains[4]->chain_id, mojom::kPolkadotAssetHubMainnet);
   EXPECT_EQ(polkadot_chains[5]->chain_id, mojom::kPolkadotTestnet);
   EXPECT_EQ(polkadot_chains[6]->chain_id, mojom::kPolkadotAssetHubTestnet);
-  EXPECT_EQ(polkadot_chains[7]->chain_id, mojom::kPolkadotCollectivesTestnet);
-  for (const auto& chain : polkadot_chains) {
-    EXPECT_THAT(chain->supported_keyrings,
-                ElementsAreArray(GetSupportedKeyringsForKnownNetwork(
-                    chain->coin, chain->chain_id)));
-  }
+  EXPECT_EQ(polkadot_chains[7]->chain_id, mojom::kPolkadotCoretimeTestnet);
+  EXPECT_THAT(polkadot_chains[0]->supported_keyrings,
+              ElementsAreArray({mojom::KeyringId::kPolkadotMainnet,
+                                mojom::KeyringId::kPolkadotImport}));
+  EXPECT_THAT(polkadot_chains[1]->supported_keyrings,
+              ElementsAreArray({mojom::KeyringId::kPolkadotMainnet,
+                                mojom::KeyringId::kPolkadotImport}));
+  EXPECT_THAT(polkadot_chains[2]->supported_keyrings,
+              ElementsAreArray({mojom::KeyringId::kPolkadotMainnet,
+                                mojom::KeyringId::kPolkadotImport}));
+  EXPECT_THAT(polkadot_chains[3]->supported_keyrings,
+              ElementsAreArray({mojom::KeyringId::kPolkadotMainnet,
+                                mojom::KeyringId::kPolkadotImport}));
+  EXPECT_THAT(polkadot_chains[4]->supported_keyrings,
+              ElementsAreArray({mojom::KeyringId::kPolkadotMainnet,
+                                mojom::KeyringId::kPolkadotImport}));
+  EXPECT_THAT(polkadot_chains[5]->supported_keyrings,
+              ElementsAreArray({mojom::KeyringId::kPolkadotTestnet,
+                                mojom::KeyringId::kPolkadotImportTestnet}));
+  EXPECT_THAT(polkadot_chains[6]->supported_keyrings,
+              ElementsAreArray({mojom::KeyringId::kPolkadotTestnet,
+                                mojom::KeyringId::kPolkadotImportTestnet}));
+  EXPECT_THAT(polkadot_chains[7]->supported_keyrings,
+              ElementsAreArray({mojom::KeyringId::kPolkadotTestnet,
+                                mojom::KeyringId::kPolkadotImportTestnet}));
 
   static_assert(AllCoinsTested<7>());
 
@@ -868,9 +887,9 @@ TEST_F(NetworkManagerUnitTest, HiddenNetworks) {
   EXPECT_THAT(network_manager()->GetHiddenNetworks(mojom::CoinType::ADA),
               ElementsAreArray<std::string>({mojom::kCardanoTestnet}));
   EXPECT_THAT(network_manager()->GetHiddenNetworks(mojom::CoinType::DOT),
-              ElementsAreArray<std::string>(
-                  {mojom::kPolkadotTestnet, mojom::kPolkadotAssetHubTestnet,
-                   mojom::kPolkadotCollectivesTestnet}));
+              ElementsAreArray<std::string>({mojom::kPolkadotTestnet,
+                                             mojom::kPolkadotAssetHubTestnet,
+                                             mojom::kPolkadotCoretimeTestnet}));
   static_assert(AllCoinsTested<7>());
 
   for (auto coin : kAllCoins) {

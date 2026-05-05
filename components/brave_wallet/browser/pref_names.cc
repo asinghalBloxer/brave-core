@@ -124,7 +124,7 @@ base::DictValue GetDefaultHiddenNetworks() {
   base::ListValue polkadot_hidden;
   polkadot_hidden.Append(mojom::kPolkadotTestnet);
   polkadot_hidden.Append(mojom::kPolkadotAssetHubTestnet);
-  polkadot_hidden.Append(mojom::kPolkadotCollectivesTestnet);
+  polkadot_hidden.Append(mojom::kPolkadotCoretimeTestnet);
   hidden_networks.Set(kPolkadotPrefKey, std::move(polkadot_hidden));
 
   return hidden_networks;

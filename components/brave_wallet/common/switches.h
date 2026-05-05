@@ -53,9 +53,9 @@ inline constexpr char kPolkadotTestnetRpcUrl[] = "polkadot-testnet-rpc-url";
 inline constexpr char kPolkadotAssetHubTestnetRpcUrl[] =
     "polkadot-asset-hub-testnet-rpc-url";
 
-// Polkadot Collectives testnet rpc endpoint.
-inline constexpr char kPolkadotCollectivesTestnetRpcUrl[] =
-    "polkadot-collectives-testnet-rpc-url";
+// Polkadot Coretime testnet rpc endpoint.
+inline constexpr char kPolkadotCoretimeTestnetRpcUrl[] =
+    "polkadot-coretime-testnet-rpc-url";
 
 // Cardano mainnet rpc project id.
 inline constexpr char kCardanoMainnetProjectId[] = "cardano-mainnet-project-id";

@@ -76,7 +76,7 @@ const mockInitialFilteredOutNetworkKeys = [
     .toString(),
   networkEntityAdapter
     .selectId({
-      chainId: BraveWallet.POLKADOT_COLLECTIVES_TESTNET,
+      chainId: BraveWallet.POLKADOT_CORETIME_TESTNET,
       coin: BraveWallet.CoinType.DOT,
     })
     .toString(),

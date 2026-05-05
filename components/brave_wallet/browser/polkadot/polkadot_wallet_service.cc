@@ -10,6 +10,7 @@
 #include "base/check.h"
 #include "base/strings/string_number_conversions.h"
 #include "base/strings/string_util.h"
+#include "base/task/sequenced_task_runner.h"
 #include "brave/components/brave_wallet/browser/brave_wallet_utils.h"
 #include "brave/components/brave_wallet/browser/keyring_service.h"
 #include "brave/components/brave_wallet/browser/network_manager.h"
@@ -41,7 +42,10 @@ void PolkadotWalletService::GetChainMetadata(
     GetChainMetadataCallback callback) {
   auto network = network_manager_->GetChain(chain_id, mojom::CoinType::DOT);
   if (!network) {
-    std::move(callback).Run(base::unexpected(WalletInternalErrorMessage()));
+    base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
+        FROM_HERE,
+        base::BindOnce(std::move(callback),
+                       base::unexpected(WalletInternalErrorMessage())));
     return;
   }
   metadata_provider_.GetChainMetadata(chain_id, std::move(callback));

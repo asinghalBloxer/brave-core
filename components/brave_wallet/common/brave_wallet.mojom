@@ -1565,7 +1565,7 @@ const string kPolkadotTestnet = "polkadot_testnet";
 
 const string kPolkadotAssetHubTestnet = "polkadot_asset_hub_testnet";
 
-const string kPolkadotCollectivesTestnet = "polkadot_collectives_testnet";
+const string kPolkadotCoretimeTestnet = "polkadot_coretime_testnet";
 
 // End of polkadot chains.
 const string kArbitrumNovaChainId = "0xa4ba";

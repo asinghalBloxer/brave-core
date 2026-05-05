@@ -404,7 +404,7 @@ TEST(CommonUtils, IsPolkadotRelayNetwork) {
   EXPECT_FALSE(IsPolkadotRelayNetwork(mojom::kPolkadotBifrostMainnet));
   EXPECT_FALSE(IsPolkadotRelayNetwork(mojom::kPolkadotAssetHubMainnet));
   EXPECT_FALSE(IsPolkadotRelayNetwork(mojom::kPolkadotAssetHubTestnet));
-  EXPECT_FALSE(IsPolkadotRelayNetwork(mojom::kPolkadotCollectivesTestnet));
+  EXPECT_FALSE(IsPolkadotRelayNetwork(mojom::kPolkadotCoretimeTestnet));
   EXPECT_FALSE(IsPolkadotRelayNetwork(""));
   EXPECT_FALSE(IsPolkadotRelayNetwork("abc"));
 }
@@ -650,8 +650,8 @@ TEST(CommonUtils, GetSupportedKeyringsForKnownNetwork) {
                                                   mojom::kPolkadotMainnet),
               ElementsAreArray({mojom::KeyringId::kPolkadotMainnet,
                                 mojom::KeyringId::kPolkadotImport}));
-  EXPECT_THAT(GetSupportedKeyringsForKnownNetwork(
-                  mojom::CoinType::DOT, mojom::kPolkadotAcalaMainnet),
+  EXPECT_THAT(GetSupportedKeyringsForKnownNetwork(mojom::CoinType::DOT,
+                                                  mojom::kPolkadotAcalaMainnet),
               ElementsAreArray({mojom::KeyringId::kPolkadotMainnet,
                                 mojom::KeyringId::kPolkadotImport}));
   EXPECT_THAT(GetSupportedKeyringsForKnownNetwork(
@@ -675,7 +675,7 @@ TEST(CommonUtils, GetSupportedKeyringsForKnownNetwork) {
               ElementsAreArray({mojom::KeyringId::kPolkadotTestnet,
                                 mojom::KeyringId::kPolkadotImportTestnet}));
   EXPECT_THAT(GetSupportedKeyringsForKnownNetwork(
-                  mojom::CoinType::DOT, mojom::kPolkadotCollectivesTestnet),
+                  mojom::CoinType::DOT, mojom::kPolkadotCoretimeTestnet),
               ElementsAreArray({mojom::KeyringId::kPolkadotTestnet,
                                 mojom::KeyringId::kPolkadotImportTestnet}));
 

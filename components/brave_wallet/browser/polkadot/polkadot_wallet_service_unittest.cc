@@ -458,7 +458,15 @@ TEST_F(PolkadotWalletServiceUnitTest, GetAddress) {
           ->GetKnownChain(mojom::kPolkadotMainnet, mojom::CoinType::DOT)
           ->rpc_endpoints.front()
           .spec();
+  std::string acala_mainnet_url =
+      network_manager_
+          ->GetKnownChain(mojom::kPolkadotAcalaMainnet, mojom::CoinType::DOT)
+          ->rpc_endpoints.front()
+          .spec();
   AddValidMetadataResponses(url_loader_factory_, testnet_url, mainnet_url);
+  url_loader_factory_.AddResponse(
+      acala_mainnet_url,
+      ReadMetadataFixtureJson("state_getMetadata_acala.json"));
 
   // Mainnet address.
   {
@@ -473,6 +481,21 @@ TEST_F(PolkadotWalletServiceUnitTest, GetAddress) {
     EXPECT_TRUE(address.has_value());
     EXPECT_FALSE(error.has_value());
     EXPECT_EQ(*address, "158HHeYTmEXMiMM1XufQt5bEe2CTia3EcVcfrpYBYcXA6bdb");
+  }
+
+  // Acala mainnet address.
+  {
+    base::test::TestFuture<const std::optional<std::string>&,
+                           const std::optional<std::string>&>
+        future;
+    polkadot_wallet_service->GetAddress(
+        polkadot_mainnet_account_->account_id.Clone(),
+        mojom::kPolkadotAcalaMainnet, future.GetCallback());
+
+    auto [address, error] = future.Take();
+    EXPECT_TRUE(address.has_value());
+    EXPECT_FALSE(error.has_value());
+    EXPECT_EQ(*address, "24zssZxVc9GdGwPebETef6FV6sdQGQLSVu9z1eyCBAU2ukyM");
   }
 
   // Unknown chain id.

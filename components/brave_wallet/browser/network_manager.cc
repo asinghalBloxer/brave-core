@@ -93,7 +93,7 @@ constexpr auto kChainSubdomains =
             // Polkadot testnet chains.
             {mojom::kPolkadotTestnet, "polkadot-westend"},
             {mojom::kPolkadotAssetHubTestnet, "polkadot-asset-hub-testnet"},
-            {mojom::kPolkadotCollectivesTestnet, "polkadot-collectives-testnet"},
+            {mojom::kPolkadotCoretimeTestnet, "coretime-westend"},
         },
         CaseInsensitiveCompare());
 
@@ -664,14 +664,14 @@ GURL PolkadotAssetHubTestnetRpcUrl() {
   return GetURLForKnownChainId(mojom::kPolkadotAssetHubTestnet).value();
 }
 
-GURL PolkadotCollectivesTestnetRpcUrl() {
+GURL PolkadotCoretimeTestnetRpcUrl() {
   auto switch_url =
       GURL(base::CommandLine::ForCurrentProcess()->GetSwitchValueASCII(
-          switches::kPolkadotCollectivesTestnetRpcUrl));
+          switches::kPolkadotCoretimeTestnetRpcUrl));
   if (switch_url.is_valid()) {
     return switch_url;
   }
-  return GetURLForKnownChainId(mojom::kPolkadotCollectivesTestnet).value();
+  return GetURLForKnownChainId(mojom::kPolkadotCoretimeTestnet).value();
 }
 
 const mojom::NetworkInfo* GetBitcoinMainnet() {
@@ -918,18 +918,18 @@ const mojom::NetworkInfo* GetAssetHubTestnet() {
   return network_info.get();
 }
 
-const mojom::NetworkInfo* GetCollectivesTestnet() {
+const mojom::NetworkInfo* GetCoretimeTestnet() {
   const auto coin = mojom::CoinType::DOT;
-  const auto* chain_id = mojom::kPolkadotCollectivesTestnet;
+  const auto* chain_id = mojom::kPolkadotCoretimeTestnet;
   static base::NoDestructor<mojom::NetworkInfo> network_info(
       {chain_id,
-       "Collectives Testnet",
-       {"https://collectives.subscan.io/"},
+       "Coretime Testnet",
+       {"https://coretime-westend.subscan.io/"},
        {},
        0,
-       {PolkadotCollectivesTestnetRpcUrl()},
-       "COL",
-       "Collectives",
+       {PolkadotCoretimeTestnetRpcUrl()},
+       "WND",
+       "Coretime Westend",
        12,
        coin,
        GetSupportedKeyringsForKnownNetwork(coin, chain_id)});
@@ -976,7 +976,7 @@ const std::vector<const mojom::NetworkInfo*>& GetKnownPolkadotNetworks() {
       GetAssetHubMainnet(),
       GetPolkadotTestnet(),
       GetAssetHubTestnet(),
-      GetCollectivesTestnet(),
+      GetCoretimeTestnet(),
       // clang-format on
   });
   return *networks.get();

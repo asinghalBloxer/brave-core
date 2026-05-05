@@ -704,7 +704,7 @@ export const SupportedTestNetworks = [
   BraveWallet.CARDANO_TESTNET,
   BraveWallet.POLKADOT_TESTNET,
   BraveWallet.POLKADOT_ASSET_HUB_TESTNET,
-  BraveWallet.POLKADOT_COLLECTIVES_TESTNET,
+  BraveWallet.POLKADOT_CORETIME_TESTNET,
 ]
 
 export const SupportedTestNetworkEntityIds: EntityId[] = [

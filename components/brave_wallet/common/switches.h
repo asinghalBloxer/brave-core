@@ -30,27 +30,32 @@ inline constexpr char kCardanoTestnetRpcUrl[] = "cardano-testnet-rpc-url";
 // Polkadot mainnet rpc endpoint.
 inline constexpr char kPolkadotMainnetRpcUrl[] = "polkadot-mainnet-rpc-url";
 
-// Acala mainnet rpc endpoint.
-inline constexpr char kAcalaMainnetRpcUrl[] = "acala-mainnet-rpc-url";
+// Polkadot Acala mainnet rpc endpoint.
+inline constexpr char kPolkadotAcalaMainnetRpcUrl[] =
+    "polkadot-acala-mainnet-rpc-url";
 
-// Moonbeam mainnet rpc endpoint.
-inline constexpr char kMoonbeamMainnetRpcUrl[] = "moonbeam-mainnet-rpc-url";
+// Polkadot Moonbeam mainnet rpc endpoint.
+inline constexpr char kPolkadotMoonbeamMainnetRpcUrl[] =
+    "polkadot-moonbeam-mainnet-rpc-url";
 
-// Bifrost mainnet rpc endpoint.
-inline constexpr char kBifrostMainnetRpcUrl[] = "bifrost-mainnet-rpc-url";
+// Polkadot Bifrost mainnet rpc endpoint.
+inline constexpr char kPolkadotBifrostMainnetRpcUrl[] =
+    "polkadot-bifrost-mainnet-rpc-url";
 
-// Asset Hub mainnet rpc endpoint.
-inline constexpr char kAssetHubMainnetRpcUrl[] = "asset-hub-mainnet-rpc-url";
+// Polkadot Asset Hub mainnet rpc endpoint.
+inline constexpr char kPolkadotAssetHubMainnetRpcUrl[] =
+    "polkadot-asset-hub-mainnet-rpc-url";
 
 // Polkadot testnet rpc endpoint.
 inline constexpr char kPolkadotTestnetRpcUrl[] = "polkadot-testnet-rpc-url";
 
-// Asset Hub testnet rpc endpoint.
-inline constexpr char kAssetHubTestnetRpcUrl[] = "asset-hub-testnet-rpc-url";
+// Polkadot Asset Hub testnet rpc endpoint.
+inline constexpr char kPolkadotAssetHubTestnetRpcUrl[] =
+    "polkadot-asset-hub-testnet-rpc-url";
 
-// Collectives testnet rpc endpoint.
-inline constexpr char kCollectivesTestnetRpcUrl[] =
-    "collectives-testnet-rpc-url";
+// Polkadot Collectives testnet rpc endpoint.
+inline constexpr char kPolkadotCollectivesTestnetRpcUrl[] =
+    "polkadot-collectives-testnet-rpc-url";
 
 // Cardano mainnet rpc project id.
 inline constexpr char kCardanoMainnetProjectId[] = "cardano-mainnet-project-id";

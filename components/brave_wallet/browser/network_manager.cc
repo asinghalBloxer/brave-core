@@ -86,14 +86,14 @@ constexpr auto kChainSubdomains =
 
             // Polkadot mainnet chains.
             {mojom::kPolkadotMainnet, "polkadot-mainnet"},
-            {mojom::kAcalaMainnet, "acala-mainnet"},
-            {mojom::kMoonbeamMainnet, "moonbeam-mainnet"},
-            {mojom::kBifrostMainnet, "bifrost-mainnet"},
-            {mojom::kAssetHubMainnet, "asset-hub-mainnet"},
+            {mojom::kPolkadotAcalaMainnet, "polkadot-acala-mainnet"},
+            {mojom::kPolkadotMoonbeamMainnet, "polkadot-moonbeam-mainnet"},
+            {mojom::kPolkadotBifrostMainnet, "polkadot-bifrost-mainnet"},
+            {mojom::kPolkadotAssetHubMainnet, "polkadot-asset-hub-mainnet"},
             // Polkadot testnet chains.
             {mojom::kPolkadotTestnet, "polkadot-westend"},
-            {mojom::kAssetHubTestnet, "asset-hub-testnet"},
-            {mojom::kCollectivesTestnet, "collectives-testnet"},
+            {mojom::kPolkadotAssetHubTestnet, "polkadot-asset-hub-testnet"},
+            {mojom::kPolkadotCollectivesTestnet, "polkadot-collectives-testnet"},
         },
         CaseInsensitiveCompare());
 
@@ -614,64 +614,64 @@ GURL PolkadotTestnetRpcUrl() {
   return GetURLForKnownChainId(mojom::kPolkadotTestnet).value();
 }
 
-GURL AcalaMainnetRpcUrl() {
+GURL PolkadotAcalaMainnetRpcUrl() {
   auto switch_url =
       GURL(base::CommandLine::ForCurrentProcess()->GetSwitchValueASCII(
-          switches::kAcalaMainnetRpcUrl));
+          switches::kPolkadotAcalaMainnetRpcUrl));
   if (switch_url.is_valid()) {
     return switch_url;
   }
-  return GetURLForKnownChainId(mojom::kAcalaMainnet).value();
+  return GetURLForKnownChainId(mojom::kPolkadotAcalaMainnet).value();
 }
 
-GURL MoonbeamMainnetRpcUrl() {
+GURL PolkadotMoonbeamMainnetRpcUrl() {
   auto switch_url =
       GURL(base::CommandLine::ForCurrentProcess()->GetSwitchValueASCII(
-          switches::kMoonbeamMainnetRpcUrl));
+          switches::kPolkadotMoonbeamMainnetRpcUrl));
   if (switch_url.is_valid()) {
     return switch_url;
   }
-  return GetURLForKnownChainId(mojom::kMoonbeamMainnet).value();
+  return GetURLForKnownChainId(mojom::kPolkadotMoonbeamMainnet).value();
 }
 
-GURL BifrostMainnetRpcUrl() {
+GURL PolkadotBifrostMainnetRpcUrl() {
   auto switch_url =
       GURL(base::CommandLine::ForCurrentProcess()->GetSwitchValueASCII(
-          switches::kBifrostMainnetRpcUrl));
+          switches::kPolkadotBifrostMainnetRpcUrl));
   if (switch_url.is_valid()) {
     return switch_url;
   }
-  return GetURLForKnownChainId(mojom::kBifrostMainnet).value();
+  return GetURLForKnownChainId(mojom::kPolkadotBifrostMainnet).value();
 }
 
-GURL AssetHubMainnetRpcUrl() {
+GURL PolkadotAssetHubMainnetRpcUrl() {
   auto switch_url =
       GURL(base::CommandLine::ForCurrentProcess()->GetSwitchValueASCII(
-          switches::kAssetHubMainnetRpcUrl));
+          switches::kPolkadotAssetHubMainnetRpcUrl));
   if (switch_url.is_valid()) {
     return switch_url;
   }
-  return GetURLForKnownChainId(mojom::kAssetHubMainnet).value();
+  return GetURLForKnownChainId(mojom::kPolkadotAssetHubMainnet).value();
 }
 
-GURL AssetHubTestnetRpcUrl() {
+GURL PolkadotAssetHubTestnetRpcUrl() {
   auto switch_url =
       GURL(base::CommandLine::ForCurrentProcess()->GetSwitchValueASCII(
-          switches::kAssetHubTestnetRpcUrl));
+          switches::kPolkadotAssetHubTestnetRpcUrl));
   if (switch_url.is_valid()) {
     return switch_url;
   }
-  return GetURLForKnownChainId(mojom::kAssetHubTestnet).value();
+  return GetURLForKnownChainId(mojom::kPolkadotAssetHubTestnet).value();
 }
 
-GURL CollectivesTestnetRpcUrl() {
+GURL PolkadotCollectivesTestnetRpcUrl() {
   auto switch_url =
       GURL(base::CommandLine::ForCurrentProcess()->GetSwitchValueASCII(
-          switches::kCollectivesTestnetRpcUrl));
+          switches::kPolkadotCollectivesTestnetRpcUrl));
   if (switch_url.is_valid()) {
     return switch_url;
   }
-  return GetURLForKnownChainId(mojom::kCollectivesTestnet).value();
+  return GetURLForKnownChainId(mojom::kPolkadotCollectivesTestnet).value();
 }
 
 const mojom::NetworkInfo* GetBitcoinMainnet() {
@@ -795,7 +795,7 @@ const mojom::NetworkInfo* GetPolkadotMainnet() {
   static base::NoDestructor<mojom::NetworkInfo> network_info(
       {chain_id,
        "Polkadot Mainnet",
-       {"https://polkadot.statescan.io/"},
+       {"https://polkadot.subscan.io/"},
        {},
        0,
        {PolkadotMainnetRpcUrl()},
@@ -809,14 +809,14 @@ const mojom::NetworkInfo* GetPolkadotMainnet() {
 
 const mojom::NetworkInfo* GetAcalaMainnet() {
   const auto coin = mojom::CoinType::DOT;
-  const auto* chain_id = mojom::kAcalaMainnet;
+  const auto* chain_id = mojom::kPolkadotAcalaMainnet;
   static base::NoDestructor<mojom::NetworkInfo> network_info(
       {chain_id,
        "Acala",
        {"https://acala.subscan.io/"},
        {},
        0,
-       {AcalaMainnetRpcUrl()},
+       {PolkadotAcalaMainnetRpcUrl()},
        "ACA",
        "Acala",
        12,
@@ -827,15 +827,15 @@ const mojom::NetworkInfo* GetAcalaMainnet() {
 
 const mojom::NetworkInfo* GetMoonbeamMainnet() {
   const auto coin = mojom::CoinType::DOT;
-  const auto* chain_id = mojom::kMoonbeamMainnet;
+  const auto* chain_id = mojom::kPolkadotMoonbeamMainnet;
   // Moonbeam is a chain ID; it uses the Polkadot mainnet keyring.
   static base::NoDestructor<mojom::NetworkInfo> network_info(
       {chain_id,
        "Moonbeam",
-       {"https://moonscan.io/"},
+       {"https://moonbeam.subscan.io/"},
        {},
        0,
-       {MoonbeamMainnetRpcUrl()},
+       {PolkadotMoonbeamMainnetRpcUrl()},
        "GLMR",
        "Moonbeam",
        18,
@@ -846,7 +846,7 @@ const mojom::NetworkInfo* GetMoonbeamMainnet() {
 
 const mojom::NetworkInfo* GetBifrostMainnet() {
   const auto coin = mojom::CoinType::DOT;
-  const auto* chain_id = mojom::kBifrostMainnet;
+  const auto* chain_id = mojom::kPolkadotBifrostMainnet;
   // Bifrost is a chain ID; it uses the Polkadot mainnet keyring.
   static base::NoDestructor<mojom::NetworkInfo> network_info(
       {chain_id,
@@ -854,7 +854,7 @@ const mojom::NetworkInfo* GetBifrostMainnet() {
        {"https://bifrost.subscan.io/"},
        {},
        0,
-       {BifrostMainnetRpcUrl()},
+       {PolkadotBifrostMainnetRpcUrl()},
        "BNC",
        "Bifrost",
        12,
@@ -865,14 +865,14 @@ const mojom::NetworkInfo* GetBifrostMainnet() {
 
 const mojom::NetworkInfo* GetAssetHubMainnet() {
   const auto coin = mojom::CoinType::DOT;
-  const auto* chain_id = mojom::kAssetHubMainnet;
+  const auto* chain_id = mojom::kPolkadotAssetHubMainnet;
   static base::NoDestructor<mojom::NetworkInfo> network_info(
       {chain_id,
        "Asset Hub Mainnet",
        {"https://assethub-polkadot.subscan.io/"},
        {},
        0,
-       {AssetHubMainnetRpcUrl()},
+       {PolkadotAssetHubMainnetRpcUrl()},
        "DOT",
        "Polkadot",
        10,
@@ -902,14 +902,14 @@ const mojom::NetworkInfo* GetPolkadotTestnet() {
 
 const mojom::NetworkInfo* GetAssetHubTestnet() {
   const auto coin = mojom::CoinType::DOT;
-  const auto* chain_id = mojom::kAssetHubTestnet;
+  const auto* chain_id = mojom::kPolkadotAssetHubTestnet;
   static base::NoDestructor<mojom::NetworkInfo> network_info(
       {chain_id,
        "Asset Hub Testnet",
-       {"https://assets-hub.subscan.io/"},
+       {"https://assethub-westend.subscan.io/"},
        {},
        0,
-       {AssetHubTestnetRpcUrl()},
+       {PolkadotAssetHubTestnetRpcUrl()},
        "AUSD",
        "Asset Hub Westend",
        12,
@@ -920,14 +920,14 @@ const mojom::NetworkInfo* GetAssetHubTestnet() {
 
 const mojom::NetworkInfo* GetCollectivesTestnet() {
   const auto coin = mojom::CoinType::DOT;
-  const auto* chain_id = mojom::kCollectivesTestnet;
+  const auto* chain_id = mojom::kPolkadotCollectivesTestnet;
   static base::NoDestructor<mojom::NetworkInfo> network_info(
       {chain_id,
        "Collectives Testnet",
        {"https://collectives.subscan.io/"},
        {},
        0,
-       {CollectivesTestnetRpcUrl()},
+       {PolkadotCollectivesTestnetRpcUrl()},
        "COL",
        "Collectives",
        12,

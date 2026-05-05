@@ -402,10 +402,10 @@ TEST_F(PolkadotWalletServiceUnitTest, GetCompatibleNetworks) {
     ASSERT_TRUE(networks.has_value());
     EXPECT_EQ(networks->size(), 5u);
     EXPECT_EQ(networks->at(0)->chain_id, mojom::kPolkadotMainnet);
-    EXPECT_EQ(networks->at(1)->chain_id, mojom::kAcalaMainnet);
-    EXPECT_EQ(networks->at(2)->chain_id, mojom::kMoonbeamMainnet);
-    EXPECT_EQ(networks->at(3)->chain_id, mojom::kBifrostMainnet);
-    EXPECT_EQ(networks->at(4)->chain_id, mojom::kAssetHubMainnet);
+    EXPECT_EQ(networks->at(1)->chain_id, mojom::kPolkadotAcalaMainnet);
+    EXPECT_EQ(networks->at(2)->chain_id, mojom::kPolkadotMoonbeamMainnet);
+    EXPECT_EQ(networks->at(3)->chain_id, mojom::kPolkadotBifrostMainnet);
+    EXPECT_EQ(networks->at(4)->chain_id, mojom::kPolkadotAssetHubMainnet);
     EXPECT_EQ(networks->at(0)->coin, mojom::CoinType::DOT);
   }
 
@@ -422,10 +422,10 @@ TEST_F(PolkadotWalletServiceUnitTest, GetCompatibleNetworks) {
     auto networks = future.Take();
     ASSERT_TRUE(networks.has_value());
     EXPECT_EQ(networks->size(), 4u);
-    EXPECT_EQ(networks->at(0)->chain_id, mojom::kAcalaMainnet);
-    EXPECT_EQ(networks->at(1)->chain_id, mojom::kMoonbeamMainnet);
-    EXPECT_EQ(networks->at(2)->chain_id, mojom::kBifrostMainnet);
-    EXPECT_EQ(networks->at(3)->chain_id, mojom::kAssetHubMainnet);
+    EXPECT_EQ(networks->at(0)->chain_id, mojom::kPolkadotAcalaMainnet);
+    EXPECT_EQ(networks->at(1)->chain_id, mojom::kPolkadotMoonbeamMainnet);
+    EXPECT_EQ(networks->at(2)->chain_id, mojom::kPolkadotBifrostMainnet);
+    EXPECT_EQ(networks->at(3)->chain_id, mojom::kPolkadotAssetHubMainnet);
   }
 
   // Compatible networks for testnet account.

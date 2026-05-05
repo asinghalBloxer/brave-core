@@ -519,10 +519,10 @@ std::vector<mojom::KeyringId> GetSupportedKeyringsForKnownNetwork(
       }
     case mojom::CoinType::DOT:
       if (chain_id == mojom::kPolkadotMainnet ||
-          chain_id == mojom::kAcalaMainnet ||
-          chain_id == mojom::kMoonbeamMainnet ||
-          chain_id == mojom::kBifrostMainnet ||
-          chain_id == mojom::kAssetHubMainnet) {
+          chain_id == mojom::kPolkadotAcalaMainnet ||
+          chain_id == mojom::kPolkadotMoonbeamMainnet ||
+          chain_id == mojom::kPolkadotBifrostMainnet ||
+          chain_id == mojom::kPolkadotAssetHubMainnet) {
         return {mojom::KeyringId::kPolkadotMainnet,
                 mojom::KeyringId::kPolkadotImport};
       }

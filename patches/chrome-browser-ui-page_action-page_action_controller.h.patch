@@ -1,7 +1,7 @@
-diff --git a/chrome/browser/ui/page_actions/page_action_controller.h b/chrome/browser/ui/page_actions/page_action_controller.h
-index 0135daf089d8564440c30ca17fd5c31c84e335e7..0457c9eae6d136545a1a585fbe86028b1c64328c 100644
---- a/chrome/browser/ui/page_actions/page_action_controller.h
-+++ b/chrome/browser/ui/page_actions/page_action_controller.h
+diff --git a/chrome/browser/ui/page_action/page_action_controller.h b/chrome/browser/ui/page_action/page_action_controller.h
+index ff287e27cb927be96a36612b0f2de55b0663f98c..ecd37a95a7d9db053463c5277c54b4671195558b 100644
+--- a/chrome/browser/ui/page_action/page_action_controller.h
++++ b/chrome/browser/ui/page_action/page_action_controller.h
 @@ -167,6 +167,27 @@ class PageActionController {
  
    virtual ~PageActionController() = default;

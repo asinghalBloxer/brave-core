@@ -1,7 +1,7 @@
-diff --git a/chrome/browser/ui/page_actions/page_action_model.h b/chrome/browser/ui/page_actions/page_action_model.h
-index 7dacb805a0c88fc8d78095f29550e70375639634..4115732ee0bce4472a7b228750d71cabf8b01e38 100644
---- a/chrome/browser/ui/page_actions/page_action_model.h
-+++ b/chrome/browser/ui/page_actions/page_action_model.h
+diff --git a/chrome/browser/ui/page_action/page_action_model.h b/chrome/browser/ui/page_action/page_action_model.h
+index b964935a88101e421a43fbc06c6bc3f8bc074cdb..f408935828d91ab1ccbdfb740903b662e83add7d 100644
+--- a/chrome/browser/ui/page_action/page_action_model.h
++++ b/chrome/browser/ui/page_action/page_action_model.h
 @@ -40,6 +40,22 @@ class PageActionModelInterface {
   public:
    PageActionModelInterface() = default;

@@ -30,6 +30,7 @@
 #include "brave/components/brave_wallet/browser/pref_names.h"
 #include "brave/components/brave_wallet/common/brave_wallet.mojom.h"
 #include "brave/components/brave_wallet/common/common_utils.h"
+#include "brave/components/brave_wallet/common/features.h"
 #include "brave/components/brave_wallet/common/switches.h"
 #include "brave/components/brave_wallet/common/value_conversion_utils.h"
 #include "components/prefs/pref_service.h"
@@ -967,8 +968,16 @@ const std::vector<const mojom::NetworkInfo*>& GetKnownCardanoNetworks() {
 }
 
 const std::vector<const mojom::NetworkInfo*>& GetKnownPolkadotNetworks() {
-  static base::NoDestructor<std::vector<const mojom::NetworkInfo*>> networks({
-      // clang-format off
+  static base::NoDestructor<std::vector<const mojom::NetworkInfo*>>
+      relay_networks({
+          // clang-format off
+          GetPolkadotMainnet(),
+          GetPolkadotTestnet(),
+          // clang-format on
+      });
+  static base::NoDestructor<std::vector<const mojom::NetworkInfo*>>
+      relay_and_parachain_networks({
+          // clang-format off
       GetPolkadotMainnet(),
       GetAcalaMainnet(),
       GetMoonbeamMainnet(),
@@ -977,9 +986,12 @@ const std::vector<const mojom::NetworkInfo*>& GetKnownPolkadotNetworks() {
       GetPolkadotTestnet(),
       GetAssetHubTestnet(),
       GetCoretimeTestnet(),
-      // clang-format on
-  });
-  return *networks.get();
+          // clang-format on
+      });
+  if (features::kPolkadotParachainSupportEnabled.Get()) {
+    return *relay_and_parachain_networks.get();
+  }
+  return *relay_networks.get();
 }
 
 std::string GetPrefKeyForCoinType(mojom::CoinType coin) {

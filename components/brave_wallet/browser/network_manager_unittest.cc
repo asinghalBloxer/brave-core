@@ -223,11 +223,12 @@ TEST_F(NetworkManagerUnitTest, CustomChainsExist) {
 
 TEST_F(NetworkManagerUnitTest, GetAllChainsTest) {
   base::test::ScopedFeatureList scoped_feature_list;
-  scoped_feature_list.InitWithFeatures(
+  scoped_feature_list.InitWithFeaturesAndParameters(
       {
-          features::kBraveWalletZCashFeature,
-          features::kBraveWalletCardanoFeature,
-          features::kBraveWalletPolkadotFeature,
+          {features::kBraveWalletZCashFeature, {}},
+          {features::kBraveWalletCardanoFeature, {}},
+          {features::kBraveWalletPolkadotFeature,
+           {{"parachain_support", "true"}}},
       },
       {});
 

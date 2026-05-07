@@ -61,7 +61,10 @@ class PolkadotWalletServiceUnitTest : public testing::Test {
 
     brave_wallet::RegisterProfilePrefs(prefs_.registry());
     brave_wallet::RegisterLocalStatePrefs(local_state_.registry());
+    Init();
+  }
 
+  void Init() {
     network_manager_ = std::make_unique<NetworkManager>(&prefs_);
     keyring_service_ =
         std::make_unique<KeyringService>(nullptr, &prefs_, &local_state_);
@@ -75,6 +78,7 @@ class PolkadotWalletServiceUnitTest : public testing::Test {
     polkadot_mainnet_account_ =
         GetAccountUtils().EnsureAccount(mojom::KeyringId::kPolkadotMainnet, 0);
     ASSERT_TRUE(polkadot_testnet_account_);
+    ASSERT_TRUE(polkadot_mainnet_account_);
   }
 
   void UnlockWallet() {
@@ -400,16 +404,77 @@ TEST_F(PolkadotWalletServiceUnitTest, GetCompatibleNetworks) {
 
     auto networks = future.Take();
     ASSERT_TRUE(networks.has_value());
+    EXPECT_EQ(networks->size(), 1u);
+    EXPECT_EQ(networks->at(0)->chain_id, mojom::kPolkadotMainnet);
+    EXPECT_EQ(networks->at(0)->coin, mojom::CoinType::DOT);
+  }
+
+  // Compatible networks list changes.
+  {
+    network_manager_->AddHiddenNetwork(mojom::CoinType::DOT,
+                                       mojom::kPolkadotMainnet);
+
+    base::test::TestFuture<std::optional<std::vector<mojom::NetworkInfoPtr>>>
+        future;
+    polkadot_wallet_service->GetCompatibleNetworks(
+        polkadot_mainnet_account_->account_id.Clone(), future.GetCallback());
+
+    auto networks = future.Take();
+    ASSERT_TRUE(networks.has_value());
+    EXPECT_EQ(networks->size(), 0u);
+  }
+
+  // Compatible networks for testnet account.
+  {
+    base::test::TestFuture<std::optional<std::vector<mojom::NetworkInfoPtr>>>
+        future;
+    polkadot_wallet_service->GetCompatibleNetworks(
+        polkadot_testnet_account_->account_id.Clone(), future.GetCallback());
+
+    auto networks = future.Take();
+    ASSERT_TRUE(networks.has_value());
+    EXPECT_EQ(networks->size(), 1u);
+    EXPECT_EQ((*networks)[0]->chain_id, mojom::kPolkadotTestnet);
+    EXPECT_EQ((*networks)[0]->coin, mojom::CoinType::DOT);
+  }
+}
+
+TEST_F(PolkadotWalletServiceUnitTest,
+       GetCompatibleNetworksWithParachainSupportEnabled) {
+  base::test::ScopedFeatureList scoped_feature_list;
+  scoped_feature_list.InitWithFeaturesAndParameters(
+      {{features::kBraveWalletPolkadotFeature,
+        {{"parachain_support", "true"}}}},
+      {});
+
+  Init();
+
+  auto polkadot_wallet_service = std::make_unique<PolkadotWalletService>(
+      *keyring_service_, *network_manager_, prefs_,
+      url_loader_factory_.GetSafeWeakWrapper());
+  network_manager_->RemoveHiddenNetwork(mojom::CoinType::DOT,
+                                        mojom::kPolkadotMainnet);
+  network_manager_->RemoveHiddenNetwork(mojom::CoinType::DOT,
+                                        mojom::kPolkadotTestnet);
+
+  // Mainnet account should include relay + mainnet parachains.
+  {
+    base::test::TestFuture<std::optional<std::vector<mojom::NetworkInfoPtr>>>
+        future;
+    polkadot_wallet_service->GetCompatibleNetworks(
+        polkadot_mainnet_account_->account_id.Clone(), future.GetCallback());
+
+    auto networks = future.Take();
+    ASSERT_TRUE(networks.has_value());
     EXPECT_EQ(networks->size(), 5u);
     EXPECT_EQ(networks->at(0)->chain_id, mojom::kPolkadotMainnet);
     EXPECT_EQ(networks->at(1)->chain_id, mojom::kPolkadotAcalaMainnet);
     EXPECT_EQ(networks->at(2)->chain_id, mojom::kPolkadotMoonbeamMainnet);
     EXPECT_EQ(networks->at(3)->chain_id, mojom::kPolkadotBifrostMainnet);
     EXPECT_EQ(networks->at(4)->chain_id, mojom::kPolkadotAssetHubMainnet);
-    EXPECT_EQ(networks->at(0)->coin, mojom::CoinType::DOT);
   }
 
-  // Compatible networks list changes.
+  // Hiding relay chain should still keep mainnet parachains.
   {
     network_manager_->AddHiddenNetwork(mojom::CoinType::DOT,
                                        mojom::kPolkadotMainnet);
@@ -428,7 +493,7 @@ TEST_F(PolkadotWalletServiceUnitTest, GetCompatibleNetworks) {
     EXPECT_EQ(networks->at(3)->chain_id, mojom::kPolkadotAssetHubMainnet);
   }
 
-  // Compatible networks for testnet account.
+  // Testnet account should include relay + testnet parachains.
   {
     base::test::TestFuture<std::optional<std::vector<mojom::NetworkInfoPtr>>>
         future;
@@ -437,9 +502,10 @@ TEST_F(PolkadotWalletServiceUnitTest, GetCompatibleNetworks) {
 
     auto networks = future.Take();
     ASSERT_TRUE(networks.has_value());
-    EXPECT_EQ(networks->size(), 1u);
-    EXPECT_EQ((*networks)[0]->chain_id, mojom::kPolkadotTestnet);
-    EXPECT_EQ((*networks)[0]->coin, mojom::CoinType::DOT);
+    EXPECT_EQ(networks->size(), 3u);
+    EXPECT_EQ(networks->at(0)->chain_id, mojom::kPolkadotTestnet);
+    EXPECT_EQ(networks->at(1)->chain_id, "polkadot_asset_hub_testnet");
+    EXPECT_EQ(networks->at(2)->chain_id, "polkadot_coretime_testnet");
   }
 }
 
@@ -458,15 +524,7 @@ TEST_F(PolkadotWalletServiceUnitTest, GetAddress) {
           ->GetKnownChain(mojom::kPolkadotMainnet, mojom::CoinType::DOT)
           ->rpc_endpoints.front()
           .spec();
-  std::string acala_mainnet_url =
-      network_manager_
-          ->GetKnownChain(mojom::kPolkadotAcalaMainnet, mojom::CoinType::DOT)
-          ->rpc_endpoints.front()
-          .spec();
   AddValidMetadataResponses(url_loader_factory_, testnet_url, mainnet_url);
-  url_loader_factory_.AddResponse(
-      acala_mainnet_url,
-      ReadMetadataFixtureJson("state_getMetadata_acala.json"));
 
   // Mainnet address.
   {
@@ -481,21 +539,6 @@ TEST_F(PolkadotWalletServiceUnitTest, GetAddress) {
     EXPECT_TRUE(address.has_value());
     EXPECT_FALSE(error.has_value());
     EXPECT_EQ(*address, "158HHeYTmEXMiMM1XufQt5bEe2CTia3EcVcfrpYBYcXA6bdb");
-  }
-
-  // Acala mainnet address.
-  {
-    base::test::TestFuture<const std::optional<std::string>&,
-                           const std::optional<std::string>&>
-        future;
-    polkadot_wallet_service->GetAddress(
-        polkadot_mainnet_account_->account_id.Clone(),
-        mojom::kPolkadotAcalaMainnet, future.GetCallback());
-
-    auto [address, error] = future.Take();
-    EXPECT_TRUE(address.has_value());
-    EXPECT_FALSE(error.has_value());
-    EXPECT_EQ(*address, "24zssZxVc9GdGwPebETef6FV6sdQGQLSVu9z1eyCBAU2ukyM");
   }
 
   // Unknown chain id.
@@ -613,9 +656,9 @@ TEST_F(PolkadotWalletServiceUnitTest,
 
   url_loader_factory_.ClearResponses();
   url_loader_factory_.AddResponse(mainnet_url, R"(
-    { "jsonrpc": "2.0",
-      "result": "invalid-metadata",
-      "id": 1 })");
+        { "jsonrpc": "2.0",
+          "result": "invalid-metadata",
+          "id": 1 })");
 
   base::test::TestFuture<mojom::PolkadotValidationStatus> future;
   polkadot_wallet_service->ValidateAddressForTransaction(
@@ -623,6 +666,46 @@ TEST_F(PolkadotWalletServiceUnitTest,
       "158HHeYTmEXMiMM1XufQt5bEe2CTia3EcVcfrpYBYcXA6bdb", future.GetCallback());
   EXPECT_EQ(future.Get(),
             mojom::PolkadotValidationStatus::kFailedToFetchMetadata);
+}
+
+TEST_F(PolkadotWalletServiceUnitTest,
+       GetAddressAcalaMainnetWithParachainSupportEnabled) {
+  base::test::ScopedFeatureList scoped_feature_list;
+  scoped_feature_list.InitWithFeaturesAndParameters(
+      {{features::kBraveWalletPolkadotFeature,
+        {{"parachain_support", "true"}}}},
+      {});
+
+  auto polkadot_wallet_service = std::make_unique<PolkadotWalletService>(
+      *keyring_service_, *network_manager_, prefs_,
+      url_loader_factory_.GetSafeWeakWrapper());
+
+  std::string mainnet_url =
+      network_manager_
+          ->GetKnownChain(mojom::kPolkadotMainnet, mojom::CoinType::DOT)
+          ->rpc_endpoints.front()
+          .spec();
+
+  auto acala_network = network_manager_->GetKnownChain(
+      mojom::kPolkadotAcalaMainnet, mojom::CoinType::DOT);
+  ASSERT_TRUE(acala_network);
+  std::string acala_mainnet_url = acala_network->rpc_endpoints.front().spec();
+
+  url_loader_factory_.AddResponse(
+      acala_mainnet_url,
+      ReadMetadataFixtureJson("state_getMetadata_acala.json"));
+
+  base::test::TestFuture<const std::optional<std::string>&,
+                         const std::optional<std::string>&>
+      future;
+  polkadot_wallet_service->GetAddress(
+      polkadot_mainnet_account_->account_id.Clone(),
+      mojom::kPolkadotAcalaMainnet, future.GetCallback());
+
+  auto [address, error] = future.Take();
+  EXPECT_TRUE(address.has_value());
+  EXPECT_FALSE(error.has_value());
+  EXPECT_EQ(*address, "24zssZxVc9GdGwPebETef6FV6sdQGQLSVu9z1eyCBAU2ukyM");
 }
 
 TEST_F(PolkadotWalletServiceUnitTest, SignTransferExtrinsic) {

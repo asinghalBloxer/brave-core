@@ -14,11 +14,8 @@
   friend class BraveConfirmInfoBar;            \
   int target_height_for_testing
 
-#define NonLabelWidth virtual NonLabelWidth
-
 #include <chrome/browser/ui/views/infobars/confirm_infobar.h>  // IWYU pragma: export
 
-#undef NonLabelWidth
 #undef target_height_for_testing
 
 #endif  // BRAVE_CHROMIUM_SRC_CHROME_BROWSER_UI_VIEWS_INFOBARS_CONFIRM_INFOBAR_H_

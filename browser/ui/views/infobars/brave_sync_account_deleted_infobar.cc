@@ -33,19 +33,34 @@ void BraveSyncAccountDeletedInfoBar::Layout(PassKey) {
     ok_button_->SizeToPreferredSize();
   }
 
+  ChromeLayoutProvider* layout_provider = ChromeLayoutProvider::Get();
+  int label_spacing = layout_provider->GetDistanceMetric(
+      views::DISTANCE_RELATED_LABEL_HORIZONTAL);
+
+  // This used to be handled by `ConfirmInfoBar::NonLabelWidth()`, which got
+  // deleted. So, we reimplemen the calculation of the width for the ok button +
+  //  label spacing on either side that the label and link cannot occupy. Cancel
+  //  button is not supported, as it is DCHECKed in the constructor.
+  int non_label_width = 0;
+  if (ok_button_) {
+    non_label_width += ok_button_->width();
+    if (!label_->GetText().empty()) {
+      non_label_width += label_spacing;
+    }
+    if (!link_->GetText().empty()) {
+      non_label_width += label_spacing;
+    }
+  }
+
   int x = GetStartX();
   Views views;
   views.push_back(label_.get());
   views.push_back(link_.get());
-  AssignWidths(&views, std::max(0, GetEndX() - x - NonLabelWidth()));
-
-  ChromeLayoutProvider* layout_provider = ChromeLayoutProvider::Get();
+  AssignWidths(&views, std::max(0, GetEndX() - x - non_label_width));
 
   label_->SetPosition(gfx::Point(x, OffsetY(label_)));
   if (!label_->GetText().empty()) {
-    x = label_->bounds().right() +
-        layout_provider->GetDistanceMetric(
-            views::DISTANCE_RELATED_LABEL_HORIZONTAL);
+    x = label_->bounds().right() + label_spacing;
   }
 
   link_->SetPosition(gfx::Point(x, OffsetY(link_)));

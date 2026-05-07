@@ -21,13 +21,10 @@ class PrefProxyConfigTracker;
 
 namespace brave_shields {
 
-class AdBlockService;
-
 class AdBlockPrefService : public KeyedService,
                            public net::ProxyConfigService::Observer {
  public:
-  explicit AdBlockPrefService(AdBlockService* ad_block_service,
-                              PrefService* prefs,
+  explicit AdBlockPrefService(PrefService* prefs,
                               PrefService* local_state,
                               const std::string& locale);
   ~AdBlockPrefService() override;
@@ -41,7 +38,6 @@ class AdBlockPrefService : public KeyedService,
  private:
   void Shutdown() override;
 
-  void OnPreferenceChanged(const std::string& pref_name);
   void OnDeveloperModeChanged();
 
   // net::ProxyConfigService::Observer:
@@ -49,7 +45,6 @@ class AdBlockPrefService : public KeyedService,
       const net::ProxyConfigWithAnnotation& config,
       net::ProxyConfigService::ConfigAvailability availability) override;
 
-  raw_ptr<AdBlockService> ad_block_service_ = nullptr;  // not owned
   raw_ptr<PrefService> prefs_ = nullptr;                // not owned
   std::unique_ptr<PrefChangeRegistrar, content::BrowserThread::DeleteOnUIThread>
       pref_change_registrar_;

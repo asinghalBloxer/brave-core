@@ -8,5 +8,8 @@ import("//build/buildflag_header.gni")
 
 buildflag_header("buildflags") {
   header = "buildflags.h"
-  flags = [ "ENABLE_BRAVE_WALLET=$enable_brave_wallet" ]
+  flags = [
+    "ENABLE_BRAVE_WALLET=$enable_brave_wallet",
+    "ENABLE_BRAVE_WALLET_POLKADOT=$enable_brave_wallet_polkadot",
+  ]
 }

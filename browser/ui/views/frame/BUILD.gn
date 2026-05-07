@@ -54,8 +54,10 @@ source_set("browser_tests") {
   testonly = true
   defines = [ "HAS_OUT_OF_PROC_TEST_RUNNER" ]
 
-  sources =
-      [ "//brave/browser/ui/views/frame/brave_browser_view_browsertest.cc" ]
+  sources = [
+    "//brave/browser/ui/views/frame/brave_browser_view_browsertest.cc",
+    "//brave/browser/ui/views/frame/tab_strip_placement_coordinator_browsertest.cc",
+  ]
 
   deps = [
     ":frame",

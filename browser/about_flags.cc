@@ -204,7 +204,7 @@ const char* const kBraveSyncImplLink[1] = {"https://github.com/brave/go-sync"};
            kZCashFeatureVariations, "BraveWalletZCash")},                     \
       {                                                                       \
           "brave-wallet-polkadot",                                            \
-          "Enable Brave Wallet Polkadot support",                             \
+          "Enable experimental Brave Wallet Polkadot support",                \
           "The Polkadot integration in Brave Wallet is currently in preview " \
           "and under active development. This version should not be used "    \
           "with real funds. Use at your own risk.",                           \

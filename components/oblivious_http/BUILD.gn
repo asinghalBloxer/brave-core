@@ -12,6 +12,8 @@ source_set("oblivious_http") {
   sources = [
     "oblivious_http_chunk_processor.cc",
     "oblivious_http_chunk_processor.h",
+    "utils.cc",
+    "utils.h",
   ]
 
   public_deps = [
@@ -21,7 +23,10 @@ source_set("oblivious_http") {
     "//services/network/public/mojom",
   ]
 
-  deps = [ "//base" ]
+  deps = [
+    "//base",
+    "//brave/components/brave_service_keys",
+  ]
 }
 
 source_set("unit_tests") {

@@ -33,6 +33,13 @@ const BraveAccountSignIn = () => {
   })
 }
 
+export const SignInPage = () => (
+  <PageCol>
+    <Introduction />
+    <BraveAccountSignIn />
+  </PageCol>
+)
+
 export const ManagePage = ({
   aliasesState,
   authState,
@@ -43,8 +50,6 @@ export const ManagePage = ({
   emailAliasesService: EmailAliasesServiceInterface
 }) => (
   <PageCol>
-    <Introduction />
-    <BraveAccountSignIn />
     {authState.status === AuthenticationStatus.kAuthenticated && (
       <AliasList
         aliases={aliasesState}

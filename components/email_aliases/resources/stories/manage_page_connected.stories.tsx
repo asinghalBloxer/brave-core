@@ -6,6 +6,7 @@
 import * as React from 'react'
 import { StubEmailAliasesService, demoData } from './utils/stubs'
 import { ManagePageConnected } from '../email_aliases'
+import { SignInPage } from '../content/email_aliases_manage_page'
 import {
   AuthenticationStatus,
   EmailAliasesServiceObserverInterface,
@@ -37,14 +38,8 @@ const bindAccountReadyObserver = (
   return () => {} // Do nothing in this mock implementation.
 }
 
-export const SignInPage = () => {
-  return (
-    <ManagePageConnected
-      // @ts-expect-error https://github.com/brave/brave-browser/issues/48960
-      emailAliasesService={stubEmailAliasesServiceNoAccountInstance}
-      bindObserver={bindNoAccountObserver}
-    />
-  )
+export const SignInPageStory = () => {
+  return <SignInPage />
 }
 
 export const ManageAliasesPage = () => {
@@ -59,4 +54,13 @@ export const ManageAliasesPage = () => {
 
 export default {
   title: 'Email Aliases/ManagePageConnected',
+  decorators: [
+    (Story: any) => {
+      return (
+        <div style={{ width: '712px', margin: '0 auto' }}>
+          <Story />
+        </div>
+      )
+    },
+  ],
 }

@@ -6,7 +6,11 @@
 #ifndef BRAVE_IOS_BROWSER_BRAVE_SHIELDS_REQUEST_BLOCKING_REQUEST_BLOCKING_TAB_HELPER_H_
 #define BRAVE_IOS_BROWSER_BRAVE_SHIELDS_REQUEST_BLOCKING_REQUEST_BLOCKING_TAB_HELPER_H_
 
+#include <set>
+
+#include "ios/web/public/navigation/web_state_policy_decider.h"
 #include "ios/web/public/web_state_user_data.h"
+#include "url/gurl.h"
 
 @protocol RequestBlockingDelegate;
 
@@ -15,12 +19,23 @@ class WebState;
 }
 
 class RequestBlockingTabHelper
-    : public web::WebStateUserData<RequestBlockingTabHelper> {
+    : public web::WebStateUserData<RequestBlockingTabHelper>,
+      public web::WebStatePolicyDecider {
  public:
   ~RequestBlockingTabHelper() override;
 
   void SetDelegate(id<RequestBlockingDelegate> delegate);
   id<RequestBlockingDelegate> GetDelegate() const;
+
+  const std::set<GURL>& GetSubframeURLs() const;
+
+  // web::WebStatePolicyDecider implementation:
+  void ShouldAllowRequest(NSURLRequest* request,
+                          RequestInfo request_info,
+                          PolicyDecisionCallback callback) override;
+  void ShouldAllowResponse(NSURLResponse* response,
+                           ResponseInfo response_info,
+                           PolicyDecisionCallback callback) override;
 
  private:
   friend class web::WebStateUserData<RequestBlockingTabHelper>;
@@ -28,6 +43,8 @@ class RequestBlockingTabHelper
   explicit RequestBlockingTabHelper(web::WebState* web_state);
 
   __weak id<RequestBlockingDelegate> delegate_;
+  GURL main_frame_url_;
+  std::set<GURL> subframe_urls_;
 };
 
 #endif  // BRAVE_IOS_BROWSER_BRAVE_SHIELDS_REQUEST_BLOCKING_REQUEST_BLOCKING_TAB_HELPER_H_

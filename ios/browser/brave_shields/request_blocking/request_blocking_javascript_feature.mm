@@ -23,6 +23,7 @@
 #include "ios/web/public/navigation/navigation_manager.h"
 #include "ios/web/public/web_state.h"
 #include "net/base/apple/url_conversions.h"
+#include "net/base/registry_controlled_domains/registry_controlled_domain.h"
 #include "url/gurl.h"
 
 namespace {
@@ -99,9 +100,38 @@ void RequestBlockingJavaScriptFeature::ScriptMessageReceivedWithReply(
     return;
   }
 
-  // TODO: Add other checks from RequestBlockingContentScriptHandler
+  // TODO: Add other checks from RequestBlockingContentScriptHandler?
 
   auto* tab_helper = RequestBlockingTabHelper::FromWebState(web_state);
+
+  // TODO: use security_origin
+  // https://source.chromium.org/chromium/chromium/src/+/f25be9b3246ed08b4b853435b40eb3380dc0e7bb
+  const std::optional<GURL>& window_origin_url = message.request_url();
+  if (!window_origin_url) {
+    std::move(reply_handler).Run(false);
+    return;
+  }
+
+  // Ensure we check that the stats we're tracking is still for the same page.
+  // Some web pages (like youtube) like to rewrite their main frame urls so we
+  // check the source etld+1 against the tab url etld+1. For subframes which
+  // may use different etld+1 than the main frame (e.g. `reddit.com` and
+  // `redditmedia.com`) we simply check the known subframe URLs on this page.
+  const std::string tab_base_domain =
+      net::registry_controlled_domains::GetDomainAndRegistry(
+          web_state->GetVisibleURL(),
+          net::registry_controlled_domains::INCLUDE_PRIVATE_REGISTRIES);
+  const std::string window_base_domain =
+      net::registry_controlled_domains::GetDomainAndRegistry(
+          *window_origin_url,
+          net::registry_controlled_domains::INCLUDE_PRIVATE_REGISTRIES);
+  const bool is_known_subframe =
+      tab_helper && tab_helper->GetSubframeURLs().count(*window_origin_url) > 0;
+  if (!(tab_base_domain == window_base_domain || is_known_subframe)) {
+    std::move(reply_handler).Run(false);
+    return;
+  }
+
   id<RequestBlockingDelegate> delegate =
       tab_helper ? tab_helper->GetDelegate() : nil;
 

@@ -20,6 +20,7 @@ source_set("request_blocking") {
     "//ios/chrome/browser/shared/model/profile",
     "//ios/web/public",
     "//ios/web/public/js_messaging",
+    "//net",
     "//url",
   ]
 }

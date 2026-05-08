@@ -21,6 +21,7 @@
 #include "base/test/metrics/histogram_tester.h"
 #include "base/test/mock_callback.h"
 #include "base/test/scoped_feature_list.h"
+#include "base/test/test_future.h"
 #include "base/test/values_test_util.h"
 #include "base/time/time.h"
 #include "base/values.h"
@@ -2969,16 +2970,25 @@ TEST_F(BraveWalletServiceUnitTest, GenerateReceiveAddress_Dot) {
         ReadMetadataFixtureJson("state_getMetadata_westend.json")}});
 
   for (auto* acc : {dot_mainnet_account.get(), dot_testnet_account.get()}) {
-    base::MockCallback<BraveWalletService::GenerateReceiveAddressCallback>
-        callback;
-
     auto expected_address = std::optional<std::string>(acc->address);
-    EXPECT_CALL(callback, Run(expected_address, std::optional<std::string>()))
-        .Times(2);
-    service_->GenerateReceiveAddress(acc->account_id.Clone(), callback.Get());
-    service_->GenerateReceiveAddress(acc->account_id.Clone(), callback.Get());
-    task_environment_.RunUntilIdle();
-    testing::Mock::VerifyAndClearExpectations(&callback);
+
+    base::test::TestFuture<const std::optional<std::string>&,
+                           const std::optional<std::string>&>
+        future1;
+    service_->GenerateReceiveAddress(acc->account_id.Clone(),
+                                     future1.GetCallback());
+    auto [address1, error1] = future1.Take();
+    EXPECT_EQ(address1, expected_address);
+    EXPECT_FALSE(error1.has_value());
+
+    base::test::TestFuture<const std::optional<std::string>&,
+                           const std::optional<std::string>&>
+        future2;
+    service_->GenerateReceiveAddress(acc->account_id.Clone(),
+                                     future2.GetCallback());
+    auto [address2, error2] = future2.Take();
+    EXPECT_EQ(address2, expected_address);
+    EXPECT_FALSE(error2.has_value());
   }
 }
 

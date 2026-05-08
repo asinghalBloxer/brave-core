@@ -18,7 +18,6 @@
 #include "base/test/values_test_util.h"
 #include "base/values.h"
 #include "brave/components/brave_wallet/browser/pref_names.h"
-#include "brave/components/brave_wallet/browser/test_utils.h"
 #include "brave/components/brave_wallet/common/brave_wallet.mojom.h"
 #include "brave/components/brave_wallet/common/common_utils.h"
 #include "brave/components/brave_wallet/common/features.h"
@@ -238,16 +237,15 @@ TEST_F(NetworkManagerUnitTest, CustomChainsExist) {
 
 TEST_F(NetworkManagerUnitTest, GetAllChainsTest) {
   base::test::ScopedFeatureList scoped_feature_list;
-  scoped_feature_list.InitWithFeaturesAndParameters(
+  scoped_feature_list.InitWithFeatures(
       {
-          {features::kBraveWalletZCashFeature, {}},
-          {features::kBraveWalletCardanoFeature, {}},
-          {features::kBraveWalletPolkadotFeature,
-           {{"parachain_support", "true"}}},
+          features::kBraveWalletZCashFeature,
+          features::kBraveWalletCardanoFeature,
+          features::kBraveWalletPolkadotFeature,
       },
       {});
 
-  EXPECT_EQ(network_manager()->GetAllChains().size(), 32u);
+  EXPECT_EQ(network_manager()->GetAllChains().size(), 26u);
   for (auto& chain : network_manager()->GetAllChains()) {
     EXPECT_TRUE(chain->rpc_endpoints[0].is_valid());
     EXPECT_EQ(chain->active_rpc_endpoint_index, 0);
@@ -388,38 +386,14 @@ TEST_F(NetworkManagerUnitTest, GetAllChainsTest) {
   network_manager()->AddCustomNetwork(polkadot_main_custom);
 
   auto polkadot_chains = get_all_chains_for_coin(mojom::CoinType::DOT);
-  ASSERT_EQ(polkadot_chains.size(), 8u);
+  ASSERT_EQ(polkadot_chains.size(), 2u);
   EXPECT_EQ(polkadot_chains[0]->chain_id, mojom::kPolkadotMainnet);
   EXPECT_EQ(polkadot_chains[0]->decimals, 123);
-  EXPECT_EQ(polkadot_chains[1]->chain_id, mojom::kPolkadotAcalaMainnet);
-  EXPECT_EQ(polkadot_chains[2]->chain_id, mojom::kPolkadotMoonbeamMainnet);
-  EXPECT_EQ(polkadot_chains[3]->chain_id, mojom::kPolkadotBifrostMainnet);
-  EXPECT_EQ(polkadot_chains[4]->chain_id, mojom::kPolkadotAssetHubMainnet);
-  EXPECT_EQ(polkadot_chains[5]->chain_id, mojom::kPolkadotTestnet);
-  EXPECT_EQ(polkadot_chains[6]->chain_id, mojom::kPolkadotAssetHubTestnet);
-  EXPECT_EQ(polkadot_chains[7]->chain_id, mojom::kPolkadotCoretimeTestnet);
+  EXPECT_EQ(polkadot_chains[1]->chain_id, mojom::kPolkadotTestnet);
   EXPECT_THAT(polkadot_chains[0]->supported_keyrings,
               ElementsAreArray({mojom::KeyringId::kPolkadotMainnet,
                                 mojom::KeyringId::kPolkadotImport}));
   EXPECT_THAT(polkadot_chains[1]->supported_keyrings,
-              ElementsAreArray({mojom::KeyringId::kPolkadotMainnet,
-                                mojom::KeyringId::kPolkadotImport}));
-  EXPECT_THAT(polkadot_chains[2]->supported_keyrings,
-              ElementsAreArray({mojom::KeyringId::kPolkadotMainnet,
-                                mojom::KeyringId::kPolkadotImport}));
-  EXPECT_THAT(polkadot_chains[3]->supported_keyrings,
-              ElementsAreArray({mojom::KeyringId::kPolkadotMainnet,
-                                mojom::KeyringId::kPolkadotImport}));
-  EXPECT_THAT(polkadot_chains[4]->supported_keyrings,
-              ElementsAreArray({mojom::KeyringId::kPolkadotMainnet,
-                                mojom::KeyringId::kPolkadotImport}));
-  EXPECT_THAT(polkadot_chains[5]->supported_keyrings,
-              ElementsAreArray({mojom::KeyringId::kPolkadotTestnet,
-                                mojom::KeyringId::kPolkadotImportTestnet}));
-  EXPECT_THAT(polkadot_chains[6]->supported_keyrings,
-              ElementsAreArray({mojom::KeyringId::kPolkadotTestnet,
-                                mojom::KeyringId::kPolkadotImportTestnet}));
-  EXPECT_THAT(polkadot_chains[7]->supported_keyrings,
               ElementsAreArray({mojom::KeyringId::kPolkadotTestnet,
                                 mojom::KeyringId::kPolkadotImportTestnet}));
 
@@ -903,9 +877,7 @@ TEST_F(NetworkManagerUnitTest, HiddenNetworks) {
   EXPECT_THAT(network_manager()->GetHiddenNetworks(mojom::CoinType::ADA),
               ElementsAreArray<std::string>({mojom::kCardanoTestnet}));
   EXPECT_THAT(network_manager()->GetHiddenNetworks(mojom::CoinType::DOT),
-              ElementsAreArray<std::string>({mojom::kPolkadotTestnet,
-                                             mojom::kPolkadotAssetHubTestnet,
-                                             mojom::kPolkadotCoretimeTestnet}));
+              ElementsAreArray<std::string>({mojom::kPolkadotTestnet}));
   static_assert(AllCoinsTested<7>());
 
   for (auto coin : kAllCoins) {

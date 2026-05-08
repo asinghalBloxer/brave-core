@@ -3537,8 +3537,7 @@ TEST_F(KeyringServiceUnitTest, ImportPolkadotAccount_NonRelayNetwork) {
 
   // Import requires a Polkadot relay network.
   auto imported = service.ImportPolkadotAccountSync(
-      "Imported Polkadot", *json_export, "export_pwd",
-      mojom::kPolkadotAcalaMainnet);
+      "Imported Polkadot", *json_export, "export_pwd", "custom_dot_chain");
   EXPECT_FALSE(imported);
 
   auto dot_accounts = std::ranges::count_if(

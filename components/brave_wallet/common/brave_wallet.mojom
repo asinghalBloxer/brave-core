@@ -1549,23 +1549,9 @@ const string kZCashMainnet = "zcash_mainnet";
 
 const string kZCashTestnet = "zcash_testnet";
 
-// Hardcoded Polkadot mainnet parachains.
 const string kPolkadotMainnet = "polkadot_mainnet";
 
-const string kPolkadotAcalaMainnet = "polkadot_acala_mainnet";
-
-const string kPolkadotMoonbeamMainnet = "polkadot_moonbeam_mainnet";
-
-const string kPolkadotBifrostMainnet = "polkadot_bifrost_mainnet";
-
-const string kPolkadotAssetHubMainnet = "polkadot_asset_hub_mainnet";
-
-// Hardcoded Polkadot testnet parachains.
 const string kPolkadotTestnet = "polkadot_testnet";
-
-const string kPolkadotAssetHubTestnet = "polkadot_asset_hub_testnet";
-
-const string kPolkadotCoretimeTestnet = "polkadot_coretime_testnet";
 
 // End of polkadot chains.
 const string kArbitrumNovaChainId = "0xa4ba";

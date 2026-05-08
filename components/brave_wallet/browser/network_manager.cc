@@ -30,7 +30,6 @@
 #include "brave/components/brave_wallet/browser/pref_names.h"
 #include "brave/components/brave_wallet/common/brave_wallet.mojom.h"
 #include "brave/components/brave_wallet/common/common_utils.h"
-#include "brave/components/brave_wallet/common/features.h"
 #include "brave/components/brave_wallet/common/switches.h"
 #include "brave/components/brave_wallet/common/value_conversion_utils.h"
 #include "components/prefs/pref_service.h"
@@ -87,14 +86,8 @@ constexpr auto kChainSubdomains =
 
             // Polkadot mainnet chains.
             {mojom::kPolkadotMainnet, "polkadot-mainnet"},
-            {mojom::kPolkadotAcalaMainnet, "polkadot-acala-mainnet"},
-            {mojom::kPolkadotMoonbeamMainnet, "polkadot-moonbeam-mainnet"},
-            {mojom::kPolkadotBifrostMainnet, "polkadot-bifrost-mainnet"},
-            {mojom::kPolkadotAssetHubMainnet, "polkadot-asset-hub-mainnet"},
             // Polkadot testnet chains.
             {mojom::kPolkadotTestnet, "polkadot-westend"},
-            {mojom::kPolkadotAssetHubTestnet, "polkadot-asset-hub-testnet"},
-            {mojom::kPolkadotCoretimeTestnet, "coretime-westend"},
         },
         CaseInsensitiveCompare());
 
@@ -615,66 +608,6 @@ GURL PolkadotTestnetRpcUrl() {
   return GetURLForKnownChainId(mojom::kPolkadotTestnet).value();
 }
 
-GURL PolkadotAcalaMainnetRpcUrl() {
-  auto switch_url =
-      GURL(base::CommandLine::ForCurrentProcess()->GetSwitchValueASCII(
-          switches::kPolkadotAcalaMainnetRpcUrl));
-  if (switch_url.is_valid()) {
-    return switch_url;
-  }
-  return GetURLForKnownChainId(mojom::kPolkadotAcalaMainnet).value();
-}
-
-GURL PolkadotMoonbeamMainnetRpcUrl() {
-  auto switch_url =
-      GURL(base::CommandLine::ForCurrentProcess()->GetSwitchValueASCII(
-          switches::kPolkadotMoonbeamMainnetRpcUrl));
-  if (switch_url.is_valid()) {
-    return switch_url;
-  }
-  return GetURLForKnownChainId(mojom::kPolkadotMoonbeamMainnet).value();
-}
-
-GURL PolkadotBifrostMainnetRpcUrl() {
-  auto switch_url =
-      GURL(base::CommandLine::ForCurrentProcess()->GetSwitchValueASCII(
-          switches::kPolkadotBifrostMainnetRpcUrl));
-  if (switch_url.is_valid()) {
-    return switch_url;
-  }
-  return GetURLForKnownChainId(mojom::kPolkadotBifrostMainnet).value();
-}
-
-GURL PolkadotAssetHubMainnetRpcUrl() {
-  auto switch_url =
-      GURL(base::CommandLine::ForCurrentProcess()->GetSwitchValueASCII(
-          switches::kPolkadotAssetHubMainnetRpcUrl));
-  if (switch_url.is_valid()) {
-    return switch_url;
-  }
-  return GetURLForKnownChainId(mojom::kPolkadotAssetHubMainnet).value();
-}
-
-GURL PolkadotAssetHubTestnetRpcUrl() {
-  auto switch_url =
-      GURL(base::CommandLine::ForCurrentProcess()->GetSwitchValueASCII(
-          switches::kPolkadotAssetHubTestnetRpcUrl));
-  if (switch_url.is_valid()) {
-    return switch_url;
-  }
-  return GetURLForKnownChainId(mojom::kPolkadotAssetHubTestnet).value();
-}
-
-GURL PolkadotCoretimeTestnetRpcUrl() {
-  auto switch_url =
-      GURL(base::CommandLine::ForCurrentProcess()->GetSwitchValueASCII(
-          switches::kPolkadotCoretimeTestnetRpcUrl));
-  if (switch_url.is_valid()) {
-    return switch_url;
-  }
-  return GetURLForKnownChainId(mojom::kPolkadotCoretimeTestnet).value();
-}
-
 const mojom::NetworkInfo* GetBitcoinMainnet() {
   const auto coin = mojom::CoinType::BTC;
   const auto* chain_id = mojom::kBitcoinMainnet;
@@ -808,80 +741,6 @@ const mojom::NetworkInfo* GetPolkadotMainnet() {
   return network_info.get();
 }
 
-const mojom::NetworkInfo* GetAcalaMainnet() {
-  const auto coin = mojom::CoinType::DOT;
-  const auto* chain_id = mojom::kPolkadotAcalaMainnet;
-  static base::NoDestructor<mojom::NetworkInfo> network_info(
-      {chain_id,
-       "Acala",
-       {"https://acala.subscan.io/"},
-       {},
-       0,
-       {PolkadotAcalaMainnetRpcUrl()},
-       "ACA",
-       "Acala",
-       12,
-       coin,
-       GetSupportedKeyringsForKnownNetwork(coin, chain_id)});
-  return network_info.get();
-}
-
-const mojom::NetworkInfo* GetMoonbeamMainnet() {
-  const auto coin = mojom::CoinType::DOT;
-  const auto* chain_id = mojom::kPolkadotMoonbeamMainnet;
-  // Moonbeam is a chain ID; it uses the Polkadot mainnet keyring.
-  static base::NoDestructor<mojom::NetworkInfo> network_info(
-      {chain_id,
-       "Moonbeam",
-       {"https://moonbeam.subscan.io/"},
-       {},
-       0,
-       {PolkadotMoonbeamMainnetRpcUrl()},
-       "GLMR",
-       "Moonbeam",
-       18,
-       coin,
-       GetSupportedKeyringsForKnownNetwork(coin, chain_id)});
-  return network_info.get();
-}
-
-const mojom::NetworkInfo* GetBifrostMainnet() {
-  const auto coin = mojom::CoinType::DOT;
-  const auto* chain_id = mojom::kPolkadotBifrostMainnet;
-  // Bifrost is a chain ID; it uses the Polkadot mainnet keyring.
-  static base::NoDestructor<mojom::NetworkInfo> network_info(
-      {chain_id,
-       "Bifrost",
-       {"https://bifrost.subscan.io/"},
-       {},
-       0,
-       {PolkadotBifrostMainnetRpcUrl()},
-       "BNC",
-       "Bifrost",
-       12,
-       coin,
-       GetSupportedKeyringsForKnownNetwork(coin, chain_id)});
-  return network_info.get();
-}
-
-const mojom::NetworkInfo* GetAssetHubMainnet() {
-  const auto coin = mojom::CoinType::DOT;
-  const auto* chain_id = mojom::kPolkadotAssetHubMainnet;
-  static base::NoDestructor<mojom::NetworkInfo> network_info(
-      {chain_id,
-       "Asset Hub Mainnet",
-       {"https://assethub-polkadot.subscan.io/"},
-       {},
-       0,
-       {PolkadotAssetHubMainnetRpcUrl()},
-       "DOT",
-       "Polkadot",
-       10,
-       coin,
-       GetSupportedKeyringsForKnownNetwork(coin, chain_id)});
-  return network_info.get();
-}
-
 const mojom::NetworkInfo* GetPolkadotTestnet() {
   const auto coin = mojom::CoinType::DOT;
   const auto* chain_id = mojom::kPolkadotTestnet;
@@ -895,42 +754,6 @@ const mojom::NetworkInfo* GetPolkadotTestnet() {
        {PolkadotTestnetRpcUrl()},
        "WND",
        "Westend",
-       12,
-       coin,
-       GetSupportedKeyringsForKnownNetwork(coin, chain_id)});
-  return network_info.get();
-}
-
-const mojom::NetworkInfo* GetAssetHubTestnet() {
-  const auto coin = mojom::CoinType::DOT;
-  const auto* chain_id = mojom::kPolkadotAssetHubTestnet;
-  static base::NoDestructor<mojom::NetworkInfo> network_info(
-      {chain_id,
-       "Asset Hub Testnet",
-       {"https://assethub-westend.subscan.io/"},
-       {},
-       0,
-       {PolkadotAssetHubTestnetRpcUrl()},
-       "AUSD",
-       "Asset Hub Westend",
-       12,
-       coin,
-       GetSupportedKeyringsForKnownNetwork(coin, chain_id)});
-  return network_info.get();
-}
-
-const mojom::NetworkInfo* GetCoretimeTestnet() {
-  const auto coin = mojom::CoinType::DOT;
-  const auto* chain_id = mojom::kPolkadotCoretimeTestnet;
-  static base::NoDestructor<mojom::NetworkInfo> network_info(
-      {chain_id,
-       "Coretime Testnet",
-       {"https://coretime-westend.subscan.io/"},
-       {},
-       0,
-       {PolkadotCoretimeTestnetRpcUrl()},
-       "WND",
-       "Coretime Westend",
        12,
        coin,
        GetSupportedKeyringsForKnownNetwork(coin, chain_id)});
@@ -968,30 +791,13 @@ const std::vector<const mojom::NetworkInfo*>& GetKnownCardanoNetworks() {
 }
 
 const std::vector<const mojom::NetworkInfo*>& GetKnownPolkadotNetworks() {
-  static base::NoDestructor<std::vector<const mojom::NetworkInfo*>>
-      relay_networks({
-          // clang-format off
-          GetPolkadotMainnet(),
-          GetPolkadotTestnet(),
-          // clang-format on
-      });
-  static base::NoDestructor<std::vector<const mojom::NetworkInfo*>>
-      relay_and_parachain_networks({
-          // clang-format off
+  static base::NoDestructor<std::vector<const mojom::NetworkInfo*>> networks({
+      // clang-format off
       GetPolkadotMainnet(),
-      GetAcalaMainnet(),
-      GetMoonbeamMainnet(),
-      GetBifrostMainnet(),
-      GetAssetHubMainnet(),
       GetPolkadotTestnet(),
-      GetAssetHubTestnet(),
-      GetCoretimeTestnet(),
-          // clang-format on
-      });
-  if (features::kPolkadotParachainSupportEnabled.Get()) {
-    return *relay_and_parachain_networks.get();
-  }
-  return *relay_networks.get();
+      // clang-format on
+  });
+  return *networks.get();
 }
 
 std::string GetPrefKeyForCoinType(mojom::CoinType coin) {

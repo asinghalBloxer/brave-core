@@ -24,7 +24,6 @@ BASE_DECLARE_FEATURE(kBraveWalletZCashFeature);
 extern const base::FeatureParam<bool> kZCashShieldedTransactionsEnabled;
 
 BASE_DECLARE_FEATURE(kBraveWalletPolkadotFeature);
-extern const base::FeatureParam<bool> kPolkadotParachainSupportEnabled;
 
 #if !defined(OFFICIAL_BUILD)
 BASE_DECLARE_FEATURE(kBraveWalletDebugFeature);

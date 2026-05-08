@@ -34,8 +34,6 @@ BASE_FEATURE(kBraveWalletZCashFeature,
 BASE_FEATURE(kBraveWalletPolkadotFeature,
              "BraveWalletPolkadot",
              base::FEATURE_DISABLED_BY_DEFAULT);
-const base::FeatureParam<bool> kPolkadotParachainSupportEnabled{
-    &kBraveWalletPolkadotFeature, "parachain_support", false};
 
 #if !defined(OFFICIAL_BUILD)
 BASE_FEATURE(kBraveWalletDebugFeature,

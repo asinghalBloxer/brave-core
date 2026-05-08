@@ -567,6 +567,7 @@ function StoryContext(
               temporary: argsRef.current.isTemporaryChat,
               toolUseTaskState:
                 Mojom.TaskState[argsRef.current.toolUseTaskState],
+              capabilitiesEnabled: [Mojom.ConversationCapability.CHAT],
             },
           })
         },

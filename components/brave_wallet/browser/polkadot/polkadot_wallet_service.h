@@ -59,6 +59,7 @@ class PolkadotWalletService : public mojom::PolkadotWalletService,
   // Invalidates all the weak ptrs in use by this service.
   void Reset();
 
+  NetworkManager& GetNetworkManager();
   PolkadotSubstrateRpc* GetPolkadotRpc();
 
   // Get the name of the chain currently pointed to by the current network

@@ -1196,6 +1196,10 @@ mojom::NetworkInfoPtr NetworkManager::GetChain(std::string_view chain_id,
   return nullptr;
 }
 
+bool NetworkManager::IsPolkadotChain(std::string_view chain_id) {
+  return !!GetChain(chain_id, mojom::CoinType::DOT);
+}
+
 std::vector<mojom::NetworkInfoPtr> NetworkManager::GetAllCustomChains(
     mojom::CoinType coin) {
   std::vector<mojom::NetworkInfoPtr> result;

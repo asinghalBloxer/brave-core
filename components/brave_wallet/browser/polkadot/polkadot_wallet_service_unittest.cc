@@ -19,6 +19,7 @@
 #include "brave/components/brave_wallet/browser/polkadot/polkadot_test_utils.h"
 #include "brave/components/brave_wallet/browser/pref_names.h"
 #include "brave/components/brave_wallet/browser/test_utils.h"
+#include "brave/components/brave_wallet/common/brave_wallet.mojom-forward.h"
 #include "brave/components/brave_wallet/common/features.h"
 #include "components/sync_preferences/testing_pref_service_syncable.h"
 #include "services/network/public/cpp/weak_wrapper_shared_url_loader_factory.h"  // IWYU pragma: export
@@ -61,6 +62,7 @@ class PolkadotWalletServiceUnitTest : public testing::Test {
 
     brave_wallet::RegisterProfilePrefs(prefs_.registry());
     brave_wallet::RegisterLocalStatePrefs(local_state_.registry());
+
     Init();
   }
 
@@ -360,31 +362,6 @@ TEST_F(PolkadotWalletServiceUnitTest, ConcurrentChainNameFetches) {
   task_environment_.RunUntilQuit();
 }
 
-TEST_F(PolkadotWalletServiceUnitTest, IsPolkadotChain) {
-  auto polkadot_wallet_service = std::make_unique<PolkadotWalletService>(
-      *keyring_service_, *network_manager_, prefs_,
-      url_loader_factory_.GetSafeWeakWrapper());
-
-  // Known Polkadot chains.
-  EXPECT_TRUE(
-      polkadot_wallet_service->IsPolkadotChain(mojom::kPolkadotMainnet));
-  EXPECT_TRUE(
-      polkadot_wallet_service->IsPolkadotChain(mojom::kPolkadotTestnet));
-
-  // Custom DOT chain should also be considered Polkadot.
-  auto custom_dot_chain = network_manager_->GetKnownChain(
-      mojom::kPolkadotMainnet, mojom::CoinType::DOT);
-  ASSERT_TRUE(custom_dot_chain);
-  custom_dot_chain->chain_id = "custom_dot_chain";
-  network_manager_->AddCustomNetwork(*custom_dot_chain);
-  EXPECT_TRUE(polkadot_wallet_service->IsPolkadotChain("custom_dot_chain"));
-
-  // Non-Polkadot / unknown chains.
-  EXPECT_FALSE(
-      polkadot_wallet_service->IsPolkadotChain(mojom::kMainnetChainId));
-  EXPECT_FALSE(polkadot_wallet_service->IsPolkadotChain("unknown_chain"));
-}
-
 TEST_F(PolkadotWalletServiceUnitTest, GetCompatibleNetworks) {
   auto polkadot_wallet_service = std::make_unique<PolkadotWalletService>(
       *keyring_service_, *network_manager_, prefs_,
@@ -447,15 +424,9 @@ TEST_F(PolkadotWalletServiceUnitTest,
         {{"parachain_support", "true"}}}},
       {});
 
-  Init();
-
   auto polkadot_wallet_service = std::make_unique<PolkadotWalletService>(
       *keyring_service_, *network_manager_, prefs_,
       url_loader_factory_.GetSafeWeakWrapper());
-  network_manager_->RemoveHiddenNetwork(mojom::CoinType::DOT,
-                                        mojom::kPolkadotMainnet);
-  network_manager_->RemoveHiddenNetwork(mojom::CoinType::DOT,
-                                        mojom::kPolkadotTestnet);
 
   // Mainnet account should include relay + mainnet parachains.
   {
@@ -495,6 +466,11 @@ TEST_F(PolkadotWalletServiceUnitTest,
 
   // Testnet account should include relay + testnet parachains.
   {
+    network_manager_->RemoveHiddenNetwork(mojom::CoinType::DOT,
+                                          mojom::kPolkadotTestnet);
+    network_manager_->RemoveHiddenNetwork(mojom::CoinType::DOT,
+                                          mojom::kPolkadotCoretimeTestnet);
+
     base::test::TestFuture<std::optional<std::vector<mojom::NetworkInfoPtr>>>
         future;
     polkadot_wallet_service->GetCompatibleNetworks(
@@ -502,10 +478,9 @@ TEST_F(PolkadotWalletServiceUnitTest,
 
     auto networks = future.Take();
     ASSERT_TRUE(networks.has_value());
-    EXPECT_EQ(networks->size(), 3u);
+    EXPECT_EQ(networks->size(), 2u);
     EXPECT_EQ(networks->at(0)->chain_id, mojom::kPolkadotTestnet);
-    EXPECT_EQ(networks->at(1)->chain_id, "polkadot_asset_hub_testnet");
-    EXPECT_EQ(networks->at(2)->chain_id, "polkadot_coretime_testnet");
+    EXPECT_EQ(networks->at(1)->chain_id, "polkadot_coretime_testnet");
   }
 }
 

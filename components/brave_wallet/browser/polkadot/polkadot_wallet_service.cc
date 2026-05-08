@@ -64,6 +64,10 @@ void PolkadotWalletService::Unlocked() {
   metadata_provider_.Init();
 }
 
+NetworkManager& PolkadotWalletService::GetNetworkManager() {
+  return *network_manager_;
+}
+
 PolkadotSubstrateRpc* PolkadotWalletService::GetPolkadotRpc() {
   return &polkadot_substrate_rpc_;
 }
@@ -230,11 +234,7 @@ void PolkadotWalletService::SignAndSendTransaction(
 }
 
 bool PolkadotWalletService::IsPolkadotChain(std::string_view chain_id) {
-  auto network = network_manager_->GetChain(chain_id, mojom::CoinType::DOT);
-  if (!network) {
-    return false;
-  }
-  return true;
+  return network_manager_->IsPolkadotChain(chain_id);
 }
 
 void PolkadotWalletService::OnGenerateSignedTransfer(

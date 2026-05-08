@@ -35,6 +35,7 @@
 #include "brave/components/brave_wallet/browser/brave_wallet_utils.h"
 #include "brave/components/brave_wallet/browser/json_rpc_service.h"
 #include "brave/components/brave_wallet/browser/keyring_service.h"
+#include "brave/components/brave_wallet/browser/polkadot/polkadot_test_utils.h"
 #include "brave/components/brave_wallet/browser/pref_names.h"
 #include "brave/components/brave_wallet/browser/test_utils.h"
 #include "brave/components/brave_wallet/browser/tx_service.h"
@@ -2924,16 +2925,14 @@ TEST_F(BraveWalletServiceUnitTest, ConvertFEVMToFVMAddress) {
   }
 }
 
-TEST_F(BraveWalletServiceUnitTest, GenerateReceiveAddress_EthFilSolDot) {
+TEST_F(BraveWalletServiceUnitTest, GenerateReceiveAddress_EthFilSol) {
   SetupWallet();
 
   std::vector<mojom::AccountInfoPtr> accounts;
   accounts.push_back(GetAccountUtils().EnsureEthAccount(0));
   accounts.push_back(GetAccountUtils().EnsureSolAccount(0));
   accounts.push_back(GetAccountUtils().EnsureFilAccount(0));
-  accounts.push_back(GetAccountUtils().EnsureDotAccount(0));
   accounts.push_back(GetAccountUtils().EnsureFilTestAccount(0));
-  accounts.push_back(GetAccountUtils().EnsureDotTestAccount(0));
 
   for (auto& acc : accounts) {
     base::MockCallback<BraveWalletService::GenerateReceiveAddressCallback>
@@ -2944,6 +2943,41 @@ TEST_F(BraveWalletServiceUnitTest, GenerateReceiveAddress_EthFilSolDot) {
         .Times(2);
     service_->GenerateReceiveAddress(acc->account_id.Clone(), callback.Get());
     service_->GenerateReceiveAddress(acc->account_id.Clone(), callback.Get());
+    testing::Mock::VerifyAndClearExpectations(&callback);
+  }
+}
+
+TEST_F(BraveWalletServiceUnitTest, GenerateReceiveAddress_Dot) {
+  SetupWallet();
+
+  auto dot_mainnet_account = GetAccountUtils().EnsureDotAccount(0);
+  auto dot_testnet_account = GetAccountUtils().EnsureDotTestAccount(0);
+
+  auto polkadot_mainnet_url =
+      network_manager_
+          ->GetKnownChain(mojom::kPolkadotMainnet, mojom::CoinType::DOT)
+          ->rpc_endpoints.front();
+  auto polkadot_testnet_url =
+      network_manager_
+          ->GetKnownChain(mojom::kPolkadotTestnet, mojom::CoinType::DOT)
+          ->rpc_endpoints.front();
+
+  SetInterceptors(
+      {{polkadot_mainnet_url,
+        ReadMetadataFixtureJson("state_getMetadata_polkadot.json")},
+       {polkadot_testnet_url,
+        ReadMetadataFixtureJson("state_getMetadata_westend.json")}});
+
+  for (auto* acc : {dot_mainnet_account.get(), dot_testnet_account.get()}) {
+    base::MockCallback<BraveWalletService::GenerateReceiveAddressCallback>
+        callback;
+
+    auto expected_address = std::optional<std::string>(acc->address);
+    EXPECT_CALL(callback, Run(expected_address, std::optional<std::string>()))
+        .Times(2);
+    service_->GenerateReceiveAddress(acc->account_id.Clone(), callback.Get());
+    service_->GenerateReceiveAddress(acc->account_id.Clone(), callback.Get());
+    task_environment_.RunUntilIdle();
     testing::Mock::VerifyAndClearExpectations(&callback);
   }
 }

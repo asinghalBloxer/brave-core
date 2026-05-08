@@ -593,10 +593,11 @@ async function createDefaultAccounts({
   const networksWithUniqueKeyrings = []
 
   for (const net of visibleNetworks) {
-    if (net.coin === BraveWallet.CoinType.DOT) {
-      if (!isPolkadotRelayNetwork(net.chainId)) {
-        continue
-      }
+    if (
+      net.coin === BraveWallet.CoinType.DOT
+      && !isPolkadotRelayNetwork(net.chainId)
+    ) {
+      continue
     }
     const keyringId = keyringIdForNewAccount(net.coin, net.chainId)
     if (!networkKeyrings.includes(keyringId)) {

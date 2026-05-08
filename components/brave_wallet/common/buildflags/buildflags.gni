@@ -3,12 +3,8 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this file,
 # You can obtain one at https://mozilla.org/MPL/2.0/.
 
-import("//brave/build/brave_channel.gni")
 import("//brave/components/brave_origin/buildflags/buildflags.gni")
 
 declare_args() {
   enable_brave_wallet = !is_brave_origin_branded
-  enable_brave_wallet_polkadot =
-      !is_brave_origin_branded &&
-      (brave_channel == "nightly" || !is_official_build)
 }

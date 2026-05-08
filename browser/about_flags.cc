@@ -194,20 +194,6 @@ const char* const kBraveSyncImplLink[1] = {"https://github.com/brave/go-sync"};
           FEATURE_VALUE_TYPE(::features::kBraveWorkaroundNewWindowFlash),  \
       }))
 
-#define BRAVE_NATIVE_WALLET_POLKADOT                                          \
-  IF_BUILDFLAG(                                                               \
-      ENABLE_BRAVE_WALLET_POLKADOT,                                           \
-      EXPAND_FEATURE_ENTRIES({                                                \
-          "brave-wallet-polkadot",                                            \
-          "Enable Brave Wallet Polkadot support",                             \
-          "The Polkadot integration in Brave Wallet is currently in preview " \
-          "and under active development. This version should not be used "    \
-          "with real funds. Use at your own risk.",                           \
-          kOsDesktop,                                                         \
-          FEATURE_VALUE_TYPE(                                                 \
-              brave_wallet::features::kBraveWalletPolkadotFeature),           \
-      }))
-
 #if BUILDFLAG(ENABLE_BRAVE_WALLET)
 #define BRAVE_NATIVE_WALLET_FEATURE_ENTRIES                                   \
   EXPAND_FEATURE_ENTRIES(                                                     \
@@ -216,6 +202,16 @@ const char* const kBraveSyncImplLink[1] = {"https://github.com/brave/go-sync"};
        FEATURE_WITH_PARAMS_VALUE_TYPE(                                        \
            brave_wallet::features::kBraveWalletZCashFeature,                  \
            kZCashFeatureVariations, "BraveWalletZCash")},                     \
+      {                                                                       \
+          "brave-wallet-polkadot",                                            \
+          "Enable Brave Wallet Polkadot support",                             \
+          "The Polkadot integration in Brave Wallet is currently in preview " \
+          "and under active development. This version should not be used "    \
+          "with real funds. Use at your own risk.",                           \
+          kOsDesktop,                                                         \
+          FEATURE_VALUE_TYPE(                                                 \
+              brave_wallet::features::kBraveWalletPolkadotFeature),           \
+      },                                                                      \
       {                                                                       \
           "brave-wallet-bitcoin",                                             \
           "Enable Brave Wallet Bitcoin support",                              \
@@ -1378,7 +1374,6 @@ constexpr flags_ui::FeatureEntry::Choice kVerticalTabCollapseDelayChoices[] = {
   BRAVE_EXTENSIONS_MANIFEST_V2                                                 \
   BRAVE_EXTENSION_AUTO_UPDATE_FEATURE_ENTRY                                    \
   BRAVE_WORKAROUND_NEW_WINDOW_FLASH                                            \
-  BRAVE_NATIVE_WALLET_POLKADOT                                                 \
   BRAVE_WEBASSEMBLY_JITLESS_FEATURE_ENTRY                                      \
   BRAVE_EDUCATION_FEATURE_ENTRIES                                              \
   BRAVE_UPDATER_FEATURE_ENTRIES                                                \

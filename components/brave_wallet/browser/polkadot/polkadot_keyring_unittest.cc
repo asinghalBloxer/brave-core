@@ -448,4 +448,27 @@ TEST(PolkadotKeyring, AddNewHDAccount_RestrictedAddress) {
   EXPECT_TRUE(result2);
 }
 
+TEST(PolkadotKeyring, TalismanParity) {
+  static constexpr std::string_view kSeedPhrase =
+      "educate orient stock gate struggle glass awkward sad crop tornado "
+      "august during";
+
+  auto seed = bip39::MnemonicToEntropyToSeed(kSeedPhrase).value();
+  PolkadotKeyring keyring(base::span(seed).first<kPolkadotSeedSize>(),
+                          mojom::KeyringId::kPolkadotMainnet,
+                          base::BindRepeating(IsAddressAllowed));
+  ASSERT_TRUE(keyring.AddNewHDAccount(0));
+  ASSERT_TRUE(keyring.AddNewHDAccount(1));
+
+  auto address = keyring.GetAddress(0, 0);
+  ASSERT_TRUE(address.has_value());
+
+  // EXPECT_EQ(*address, "16Pp1xFjkz1ruD63F84Nk6h2X4ijWfAhtrs66vEAgLWUkXp7");
+  EXPECT_EQ(*address, "1RqoB2myWtys99XJYBhRQFoZx6N4PghsphpMCWQ4xkAxmH8");
+
+  address = keyring.GetAddress(1, 0);
+  ASSERT_TRUE(address.has_value());
+  EXPECT_EQ(*address, "15DgT3UXTHyC5BXWiVo8zT37X3hA2mjrN3jzncrsjAn9WgKr");
+}
+
 }  // namespace brave_wallet

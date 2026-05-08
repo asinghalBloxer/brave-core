@@ -19,13 +19,13 @@ namespace brave_wallet {
 
 namespace {
 
-inline constexpr char const kPolkadotTestnet[] =
-    "\x1c"
-    "westend";
+// inline constexpr char const kPolkadotTestnet[] =
+//     "\x1c"
+//     "westend";
 
-inline constexpr char const kPolkadotMainnet[] =
-    "\x20"
-    "polkadot";
+// inline constexpr char const kPolkadotMainnet[] =
+//     "\x20"
+//     "polkadot";
 
 }  // namespace
 
@@ -41,13 +41,13 @@ PolkadotKeyring::PolkadotKeyring(
 
   CHECK(IsPolkadotKeyring(keyring_id_));
 
-  if (IsTestnet()) {
-    root_account_key_ =
-        root_account_key_.DeriveHard(base::as_byte_span(kPolkadotTestnet));
-  } else {
-    root_account_key_ =
-        root_account_key_.DeriveHard(base::as_byte_span(kPolkadotMainnet));
-  }
+  // if (IsTestnet()) {
+  //   root_account_key_ =
+  //       root_account_key_.DeriveHard(base::as_byte_span(kPolkadotTestnet));
+  // } else {
+  //   root_account_key_ =
+  //       root_account_key_.DeriveHard(base::as_byte_span(kPolkadotMainnet));
+  // }
 }
 
 PolkadotKeyring::~PolkadotKeyring() = default;
@@ -84,6 +84,7 @@ std::optional<std::string> PolkadotKeyring::GetAddress(uint32_t account_index,
 
   Ss58Address addr;
   addr.prefix = prefix;
+  // addr.public_key = root_account_key_.GetPublicKey();
   addr.public_key = keypair->GetPublicKey();
   return addr.Encode();
 }
@@ -122,8 +123,7 @@ std::optional<std::string> PolkadotKeyring::AddNewHDAccount(
     return std::nullopt;
   }
 
-  auto keypair =
-      root_account_key_.DeriveHard(base::byte_span_from_ref(account_index));
+  auto keypair = root_account_key_.DeriveHard(account_index);
 
   Ss58Address ss58_addr;
   ss58_addr.prefix = IsTestnet() ? kWestendPrefix : kPolkadotPrefix;

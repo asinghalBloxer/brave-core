@@ -94,6 +94,13 @@ HDKeySr25519 HDKeySr25519::DeriveHard(
       keypair_->derive_hard(base::SpanToRustSlice(derive_junction)));
 }
 
+HDKeySr25519 HDKeySr25519::DeriveHard(uint32_t index) const {
+  CHECK(IsBoxNonNull(keypair_));
+  return HDKeySr25519(keypair_->derive_hard_from_account_index(index));
+}
+
+// HDKerySr25519 HDKeySr25519::DeriveHard(std::string_view) const {}
+
 void HDKeySr25519::UseMockRngForTesting() {
   CHECK_IS_TEST();
   keypair_->use_mock_rng_for_testing();  // IN-TEST

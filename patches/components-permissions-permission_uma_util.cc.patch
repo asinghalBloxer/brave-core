@@ -1,5 +1,5 @@
 diff --git a/components/permissions/permission_uma_util.cc b/components/permissions/permission_uma_util.cc
-index 5d99c0bb0c93585d0e4801aaafd31fc46a05f3b3..bb04f28b2aca31b86e61b4c125383272dae192b8 100644
+index 353a2368a5c50c44d2db12bd8c27d355eebfb3df..f4e06c9fd8914195d691b617a69f4e609926e5e0 100644
 --- a/components/permissions/permission_uma_util.cc
 +++ b/components/permissions/permission_uma_util.cc
 @@ -714,6 +714,7 @@ std::string GetPermissionStringForUma(

@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/ui/views/page_info/page_info_view_factory.cc b/chrome/browser/ui/views/page_info/page_info_view_factory.cc
-index 85c3a34c5ec00e28983502a276b9853fa897c4d7..6141f29f01d9b588cd113d7eacf2effbf74e6cc2 100644
+index b85806bfb7474fbc54444353ed8d05000821d1c7..d63c0e5917390f780f78f189e0a4c59c720d968e 100644
 --- a/chrome/browser/ui/views/page_info/page_info_view_factory.cc
 +++ b/chrome/browser/ui/views/page_info/page_info_view_factory.cc
-@@ -487,6 +487,7 @@ const ui::ImageModel PageInfoViewFactory::GetPermissionIcon(
+@@ -483,6 +483,7 @@ const ui::ImageModel PageInfoViewFactory::GetPermissionIcon(
  
    icon = &gfx::VectorIcon::EmptyIcon();
    switch (permission.type) {

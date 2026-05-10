@@ -1,8 +1,8 @@
 diff --git a/third_party/blink/renderer/bindings/idl_in_modules.gni b/third_party/blink/renderer/bindings/idl_in_modules.gni
-index d968cedda43dffd65d98e283d3c0a441f2601d2f..f905cd06a085a88d27a21556d73a39895a16b82f 100644
+index ccd46cbe00e807d30d0449c2d10ba711c26b2d21..c947d122e2105bb9a3436e1d437a62f3a6d16327 100644
 --- a/third_party/blink/renderer/bindings/idl_in_modules.gni
 +++ b/third_party/blink/renderer/bindings/idl_in_modules.gni
-@@ -1292,6 +1292,7 @@ static_idl_files_in_modules = [
+@@ -1290,6 +1290,7 @@ static_idl_files_in_modules = [
    "//third_party/blink/renderer/modules/xr/xr_webgl_layer_init.idl",
    "//third_party/blink/renderer/modules/xr/xr_webgl_sub_image.idl",
  ]

@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/prefs/BUILD.gn b/chrome/browser/prefs/BUILD.gn
-index 092d14266ad90bf6b15d6f5d0868b6e8b642fa85..dda6f683019c2e72debec93d50bfae479efefcfb 100644
+index 67221c2f5458da042ea19c7b40ff0f1e791d0630..dcd9d1de9b132d44c08b7489023f9fc14b63b1b8 100644
 --- a/chrome/browser/prefs/BUILD.gn
 +++ b/chrome/browser/prefs/BUILD.gn
 @@ -190,6 +190,7 @@ source_set("impl") {

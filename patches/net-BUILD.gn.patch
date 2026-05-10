@@ -1,8 +1,8 @@
 diff --git a/net/BUILD.gn b/net/BUILD.gn
-index 945bef7d9271a377a9d8c3f03796f43e3be240d7..fe5afee535fa24acf9155ee143a6bfaee982b79e 100644
+index 77ae85f2e6764addb402f4a059991876ceb77f44..452e3c495f4e9a1a3ea5391d3165aca43959222d 100644
 --- a/net/BUILD.gn
 +++ b/net/BUILD.gn
-@@ -1280,6 +1280,7 @@ component("net") {
+@@ -1283,6 +1283,7 @@ component("net") {
        "reporting/reporting_uploader.h",
      ]
    }

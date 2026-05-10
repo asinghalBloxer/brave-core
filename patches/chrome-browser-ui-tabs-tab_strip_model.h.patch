@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/ui/tabs/tab_strip_model.h b/chrome/browser/ui/tabs/tab_strip_model.h
-index f1a0f0ef51d9c29c49740179b84d8423663c55c4..b95d6349509dc7b7f798497c0b0f98978be9f775 100644
+index b503cc9267ed6bfc45357b41b28a74d11a40bb6e..692774f9c6ad268a7e5e149a41e21db85c5fe475 100644
 --- a/chrome/browser/ui/tabs/tab_strip_model.h
 +++ b/chrome/browser/ui/tabs/tab_strip_model.h
-@@ -211,6 +211,7 @@ class TabStripModel {
+@@ -210,6 +210,7 @@ class TabStripModel {
    TabStripModel(const TabStripModel&) = delete;
    TabStripModel& operator=(const TabStripModel&) = delete;
  

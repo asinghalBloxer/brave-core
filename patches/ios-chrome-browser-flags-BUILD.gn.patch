@@ -1,5 +1,5 @@
 diff --git a/ios/chrome/browser/flags/BUILD.gn b/ios/chrome/browser/flags/BUILD.gn
-index efc5182080f5ae46f30cc9baad0715cad4f6f346..652a212b8bad8cb06d53cd65ab6cd6eba958d941 100644
+index 532da7cc9ea6c48255065a161b053c0f3517d148..b735e633e762e6fec6e3ea576e68a5c904d85d4c 100644
 --- a/ios/chrome/browser/flags/BUILD.gn
 +++ b/ios/chrome/browser/flags/BUILD.gn
 @@ -122,6 +122,7 @@ source_set("flags") {

@@ -1,8 +1,8 @@
 diff --git a/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java b/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java
-index 3cc409936de1af55b1555d003b79dfd3981974a9..03cf132e68647ca39863b7dea756e15ddd719554 100644
+index 40c5e52ddcee4389e8fe98c3cc79e951dfec4a19..a5caf12b9be07abd2e2834c35558838185ad5abf 100644
 --- a/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java
 +++ b/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java
-@@ -903,6 +903,7 @@ public class ChromeTabbedActivity extends ChromeActivity implements PreAttachInt
+@@ -906,6 +906,7 @@ public class ChromeTabbedActivity extends ChromeActivity implements PreAttachInt
                          private void closeIfNoTabsAndHomepageEnabled(
                                  boolean isPendingClosure, boolean shouldRemoveWindowWithZeroTabs) {
                              if (getTabModelSelector().getTotalTabCount() == 0) {
@@ -10,7 +10,7 @@ index 3cc409936de1af55b1555d003b79dfd3981974a9..03cf132e68647ca39863b7dea756e15d
                                  if (shouldRemoveWindowWithZeroTabs) {
                                      mMultiInstanceManager.closeChromeWindowIfEmpty(mWindowId);
                                  } else if (HomepageManager.getInstance()
-@@ -3640,6 +3641,7 @@ public class ChromeTabbedActivity extends ChromeActivity implements PreAttachInt
+@@ -3676,6 +3677,7 @@ public class ChromeTabbedActivity extends ChromeActivity implements PreAttachInt
                          if (mMultiInstanceManager != null) {
                              mMultiInstanceManager.onTabStateInitialized();
                          }

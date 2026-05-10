@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/android/toolbar/BUILD.gn b/chrome/browser/ui/android/toolbar/BUILD.gn
-index a3ac3433d202f587deeed6d16f4bb3f0c0ccf6d5..f95abfacd96ddd8a98b49d5b266d43c1eeb8531b 100644
+index 11053a2a728e10214eebe0773368488326b85c8e..f46350d05017b1e11d2fd13fb7ad3056ec8b6232 100644
 --- a/chrome/browser/ui/android/toolbar/BUILD.gn
 +++ b/chrome/browser/ui/android/toolbar/BUILD.gn
 @@ -223,6 +223,7 @@ android_library("core_java") {
@@ -10,7 +10,7 @@ index a3ac3433d202f587deeed6d16f4bb3f0c0ccf6d5..f95abfacd96ddd8a98b49d5b266d43c1
  
    deps = [
      ":adaptive_features_java",
-@@ -440,6 +441,7 @@ android_resources("java_resources") {
+@@ -442,6 +443,7 @@ android_resources("java_resources") {
      "//components/browser_ui/styles/android:java_resources",
      "//ui/android:ui_java_resources",
    ]

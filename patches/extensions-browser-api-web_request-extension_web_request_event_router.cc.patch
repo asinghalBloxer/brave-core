@@ -1,8 +1,8 @@
 diff --git a/extensions/browser/api/web_request/extension_web_request_event_router.cc b/extensions/browser/api/web_request/extension_web_request_event_router.cc
-index e2a4c79e4ff67e18395fa3de1b199dd8781503ac..0a104aa19a1968f3b6ba42f22304eb5fe0e0a708 100644
+index a645c16d736bab084631e482b6f987e3d54a9ed5..897ff61b630471a87538fbadcbe3e54c348a4267 100644
 --- a/extensions/browser/api/web_request/extension_web_request_event_router.cc
 +++ b/extensions/browser/api/web_request/extension_web_request_event_router.cc
-@@ -1470,6 +1470,7 @@ WebRequestEventRouter::OnAuthRequired(content::BrowserContext* browser_context,
+@@ -1469,6 +1469,7 @@ WebRequestEventRouter::OnAuthRequired(content::BrowserContext* browser_context,
                                           *request)) {
      return AuthRequiredResponse::AUTH_REQUIRED_RESPONSE_NO_ACTION;
    }

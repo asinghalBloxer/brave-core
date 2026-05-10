@@ -1,5 +1,5 @@
 diff --git a/build/config/android/rules.gni b/build/config/android/rules.gni
-index a97203144a36f9c108af11f8b09c989b1f80accc..9a7321ed9ebb97eda1855f90e7b566ac288184c9 100644
+index d9dc15e5fd568d5e05bbf49b9f7c18bfd5db9dc5..a1a64722c7cd4bfea5b29b3b45e751faca59142e 100644
 --- a/build/config/android/rules.gni
 +++ b/build/config/android/rules.gni
 @@ -208,6 +208,7 @@ if (!is_robolectric && enable_java_templates) {

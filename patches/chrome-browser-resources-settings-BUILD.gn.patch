@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/resources/settings/BUILD.gn b/chrome/browser/resources/settings/BUILD.gn
-index 1f6143e8640bb98fc8e2e2d7a0e97b3c1cfa67f8..e9bc92ada955d9794fd5ea25488e11a4f393ddf3 100644
+index c184270a41540def9cf65cfe0a69598b966b1fb2..d7a16c9329d6eb5922100cfb4877e0dbca8c1d19 100644
 --- a/chrome/browser/resources/settings/BUILD.gn
 +++ b/chrome/browser/resources/settings/BUILD.gn
 @@ -505,4 +505,5 @@ build_webui("build") {

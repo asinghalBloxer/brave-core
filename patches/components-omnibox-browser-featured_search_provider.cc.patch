@@ -1,8 +1,8 @@
 diff --git a/components/omnibox/browser/featured_search_provider.cc b/components/omnibox/browser/featured_search_provider.cc
-index 2d365400b8da4f197ccbaf10436877f2b68d612b..741cd80fc9ca30456f8cf3cef429662572d9ed97 100644
+index 059cde8a1ebb7ad6929db5a70e0bceb8aec48f9c..94d89569ddf1a4b8b438ca61733e046a5ec8a8f5 100644
 --- a/components/omnibox/browser/featured_search_provider.cc
 +++ b/components/omnibox/browser/featured_search_provider.cc
-@@ -613,10 +613,9 @@ bool FeaturedSearchProvider::ShouldShowHistoryEmbeddingsDisclaimerIphMatch()
+@@ -614,10 +614,9 @@ bool FeaturedSearchProvider::ShouldShowHistoryEmbeddingsDisclaimerIphMatch()
  
  void FeaturedSearchProvider::AddHistoryEmbeddingsDisclaimerIphMatch() {
    std::u16string text =

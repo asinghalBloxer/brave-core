@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/ui/webui/BUILD.gn b/chrome/browser/ui/webui/BUILD.gn
-index fa8bdb024fbee40394168f510310b6cca8c260f7..a8b8a6ee13d5447d8e81a60086296e2aec99c4f0 100644
+index 20f9862ff12af285949e534b648e3332f832c76f..c78bff63c4291dbc20083dc1b9582f59bafa81f2 100644
 --- a/chrome/browser/ui/webui/BUILD.gn
 +++ b/chrome/browser/ui/webui/BUILD.gn
-@@ -156,6 +156,7 @@ source_set("configs") {
+@@ -158,6 +158,7 @@ source_set("configs") {
    if (is_mac) {
      deps += [ "//chrome/browser/ui/webui/unexportable_keys_internals" ]
    }

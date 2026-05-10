@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/ui/webui/cr_components/searchbox/searchbox_handler.cc b/chrome/browser/ui/webui/cr_components/searchbox/searchbox_handler.cc
-index 20a24e2817b176f170521ff7339b1193e9201175..9055c8ea3eff1205096afc203c39ef0d8a8eb065 100644
+index 9122c3f918bd2ec6fe3ab172c8a61c681f4323d9..0fae52de93a9d4039ec4a2d52fa3fdc561c66f55 100644
 --- a/chrome/browser/ui/webui/cr_components/searchbox/searchbox_handler.cc
 +++ b/chrome/browser/ui/webui/cr_components/searchbox/searchbox_handler.cc
-@@ -666,6 +666,7 @@ std::string SearchboxHandler::AutocompleteIconToResourceName(
+@@ -707,6 +707,7 @@ std::string SearchboxHandler::AutocompleteIconToResourceName(
    // TODO(446953331): It's error-prone to keep the above if's up to date. When
    //   omnibox input and popup views are replaced with webUI, matches and
    //   actions can store an icon enum instead of `VectorIcon`.

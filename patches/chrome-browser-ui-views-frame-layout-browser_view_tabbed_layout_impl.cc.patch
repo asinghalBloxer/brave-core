@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/ui/views/frame/layout/browser_view_tabbed_layout_impl.cc b/chrome/browser/ui/views/frame/layout/browser_view_tabbed_layout_impl.cc
-index b8fcda9cea5f221c6ba1963431ac00d97a7073b7..f4ccdfc774608c3de9d75b2c181cad70e7e792ab 100644
+index 0fec4200ad9614fbd9d0e0d7fa65771438117f7c..c20f7bc9892ceb27e7c6f0aa4add928a1a17732c 100644
 --- a/chrome/browser/ui/views/frame/layout/browser_view_tabbed_layout_impl.cc
 +++ b/chrome/browser/ui/views/frame/layout/browser_view_tabbed_layout_impl.cc
-@@ -620,7 +620,7 @@ BrowserViewTabbedLayoutImpl::CalculateProposedLayout(
+@@ -567,7 +567,7 @@ BrowserViewTabbedLayoutImpl::CalculateProposedLayout(
    }
  
    BrowserLayoutParams params = browser_params;

@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/about_flags.cc b/chrome/browser/about_flags.cc
-index 6a0d34e9470b247719c8e11a3cd759b8902b990f..a2bbdfab81f563fec94883584490092669a8a1e2 100644
+index 0ec81aa5674c87c6a56db5e60802afd2b4c084e4..8ca8419938262b0d251a1bb05d4e981f6fb2d205 100644
 --- a/chrome/browser/about_flags.cc
 +++ b/chrome/browser/about_flags.cc
-@@ -4725,6 +4725,7 @@ const FeatureEntry::FeatureVariation kGestureUserEducationVariations[] = {
+@@ -4642,6 +4642,7 @@ const FeatureEntry::FeatureVariation kSendTabToSelfGestureVariations[] = {
  //
  // When adding a new choice, add it to the end of the list.
  const FeatureEntry kFeatureEntries[] = {

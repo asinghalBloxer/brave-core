@@ -1,5 +1,5 @@
 diff --git a/base/test/BUILD.gn b/base/test/BUILD.gn
-index d1289a78081f6333a46d0fad4aed5079faa5edad..fe1fbcd22ac7d26946739f5edbd397a0acbaf36a 100644
+index 52d0494858e5191b25be6f5b72a0a9dedfe59b4c..8bd7f45c6fd972111584990dae0d921ec639a4d2 100644
 --- a/base/test/BUILD.gn
 +++ b/base/test/BUILD.gn
 @@ -397,6 +397,7 @@ static_library("test_support") {

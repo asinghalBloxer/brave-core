@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/ui/views/frame/browser_view.cc b/chrome/browser/ui/views/frame/browser_view.cc
-index 5fff2f3f5f3e85f1e02e67a6026e270a48a47635..36cc9e5c39540fbae180de1499a986340936e003 100644
+index c8adeee94005d1983fbea676c38099cb8b22da1d..57672ab7e45df7950565d3dcc3fc0fe6e4a81892 100644
 --- a/chrome/browser/ui/views/frame/browser_view.cc
 +++ b/chrome/browser/ui/views/frame/browser_view.cc
-@@ -632,6 +632,7 @@ bool ConvertedHitTest(views::View* src, views::View* dst, gfx::Point* point) {
+@@ -633,6 +633,7 @@ bool ConvertedHitTest(views::View* src, views::View* dst, gfx::Point* point) {
    DCHECK(src);
    DCHECK(dst);
    DCHECK(point);
@@ -10,7 +10,7 @@ index 5fff2f3f5f3e85f1e02e67a6026e270a48a47635..36cc9e5c39540fbae180de1499a98634
    views::View::ConvertPointToTarget(src, dst, point);
    return dst->HitTestPoint(*point);
  }
-@@ -1913,6 +1914,7 @@ void BrowserView::OnActiveTabChanged(content::WebContents* old_contents,
+@@ -1914,6 +1915,7 @@ void BrowserView::OnActiveTabChanged(content::WebContents* old_contents,
        !browser_->tab_strip_model()->closing_all() && GetWidget()->IsActive() &&
        GetWidget()->IsVisible() && !tab_change_in_split_view;
  #endif

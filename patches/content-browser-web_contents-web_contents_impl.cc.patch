@@ -1,5 +1,5 @@
 diff --git a/content/browser/web_contents/web_contents_impl.cc b/content/browser/web_contents/web_contents_impl.cc
-index 74a68ff8ce1309506e353fa76f519cddc75b1dc3..2047b733aeaa77dc3ea9fa3dcbb08d6d85e3e4ac 100644
+index e5a78b6c5b320e15ef89b81a5ca057a98c5fb16b..07184398beac82ca03538fc0af879ce6c4aa965e 100644
 --- a/content/browser/web_contents/web_contents_impl.cc
 +++ b/content/browser/web_contents/web_contents_impl.cc
 @@ -5482,6 +5482,7 @@ FrameTree* WebContentsImpl::CreateNewWindow(

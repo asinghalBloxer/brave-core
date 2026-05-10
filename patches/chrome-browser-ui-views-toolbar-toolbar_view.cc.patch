@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/views/toolbar/toolbar_view.cc b/chrome/browser/ui/views/toolbar/toolbar_view.cc
-index f4a09082bdd6983d7978844765fb1153218eac5f..634c93a8a534f61c2249d95b869d67661b33071a 100644
+index 1d61e45bd20b17fd66dbb1f67d66bcb6c5f54e10..ca4f42da83952979da5cb89908c05efce0f86214 100644
 --- a/chrome/browser/ui/views/toolbar/toolbar_view.cc
 +++ b/chrome/browser/ui/views/toolbar/toolbar_view.cc
 @@ -576,6 +576,7 @@ void ToolbarView::Init() {

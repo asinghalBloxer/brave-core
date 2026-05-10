@@ -1,8 +1,8 @@
 diff --git a/third_party/blink/renderer/core/html/canvas/html_canvas_element.h b/third_party/blink/renderer/core/html/canvas/html_canvas_element.h
-index 66c6376f395ed1dc74527849b1a4a99dc2b3b50b..fdcf653bec7cd3cba72d82ac9afd18d8d3d27098 100644
+index 3af127523f22b537435c4d966ee02767e6e2fd86..7105735742a0c576e274bc755eddf3812eaef910 100644
 --- a/third_party/blink/renderer/core/html/canvas/html_canvas_element.h
 +++ b/third_party/blink/renderer/core/html/canvas/html_canvas_element.h
-@@ -359,6 +359,7 @@ class CORE_EXPORT HTMLCanvasElement final
+@@ -357,6 +357,7 @@ class CORE_EXPORT HTMLCanvasElement final
  
    ElementImage* captureElementImage(Element* element, ExceptionState&);
  

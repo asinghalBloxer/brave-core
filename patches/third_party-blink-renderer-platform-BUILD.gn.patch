@@ -1,8 +1,8 @@
 diff --git a/third_party/blink/renderer/platform/BUILD.gn b/third_party/blink/renderer/platform/BUILD.gn
-index b9c143077488a661b7b3e9b97d13e6b72278226e..4a247514f8c8085cb21626d632cec7e47f490b4b 100644
+index 2a2f88239ea36654e7ed6adf92b590ca40e3b7fe..1c9e60e6fee8f8c43c03e67b93f43cbf4b69ce86 100644
 --- a/third_party/blink/renderer/platform/BUILD.gn
 +++ b/third_party/blink/renderer/platform/BUILD.gn
-@@ -1993,6 +1993,7 @@ component("platform") {
+@@ -1992,6 +1992,7 @@ component("platform") {
  
    configs -= [ "//build/config/compiler:default_symbols" ]
    configs += blink_symbols_config

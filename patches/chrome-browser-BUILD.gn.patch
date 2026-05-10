@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/BUILD.gn b/chrome/browser/BUILD.gn
-index 646e2cde0dbb4ce1ec680f76562202514bbeaa5d..0d2bdd3d0d71995a79d98a16de7949854d175941 100644
+index 09cd2c0b2575de11f498b993c2ce88936a76d8fe..a74ba7d6b8e9e78d238637ae6eb1b9c93a22a1f4 100644
 --- a/chrome/browser/BUILD.gn
 +++ b/chrome/browser/BUILD.gn
-@@ -1233,6 +1233,7 @@ source_set("core") {
+@@ -1236,6 +1236,7 @@ source_set("core") {
        "//components/rlz",
      ]
    }
@@ -10,7 +10,7 @@ index 646e2cde0dbb4ce1ec680f76562202514bbeaa5d..0d2bdd3d0d71995a79d98a16de794985
  }
  
  # Use a static library here because many test binaries depend on this but don't
-@@ -2644,6 +2645,7 @@ static_library("browser") {
+@@ -2650,6 +2651,7 @@ static_library("browser") {
      "//chrome/browser/sharing/glic_experimental_triggering:impl",
      "//chrome/browser/ui/webauthn:impl",
    ]
@@ -18,7 +18,7 @@ index 646e2cde0dbb4ce1ec680f76562202514bbeaa5d..0d2bdd3d0d71995a79d98a16de794985
  
    if (enable_webui_ntp) {
      deps += [
-@@ -6077,6 +6079,7 @@ group("browser_public_dependencies") {
+@@ -6096,6 +6098,7 @@ group("browser_public_dependencies") {
        "//components/offline_pages/core/background:background_offliner",
      ]
    }

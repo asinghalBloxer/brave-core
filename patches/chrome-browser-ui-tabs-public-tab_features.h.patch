@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/ui/tabs/public/tab_features.h b/chrome/browser/ui/tabs/public/tab_features.h
-index df668256ceccef951ae4f12eb135fa6559377946..ac56cc53705e2e823be991dce1a51fcc74a1bb50 100644
+index 4e14f8df39b743af16c1b4c08e82abb5b518a08e..fb0ee5ac545dd2e51aa6455cc58de674bf84ab19 100644
 --- a/chrome/browser/ui/tabs/public/tab_features.h
 +++ b/chrome/browser/ui/tabs/public/tab_features.h
-@@ -194,7 +194,7 @@ class TabInterface;
+@@ -195,7 +195,7 @@ class TabInterface;
  class TabFeatures {
   public:
    TabFeatures();

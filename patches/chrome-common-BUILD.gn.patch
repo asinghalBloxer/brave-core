@@ -1,5 +1,5 @@
 diff --git a/chrome/common/BUILD.gn b/chrome/common/BUILD.gn
-index f3d81a8e946f27e7a6e63cf9442c36514bd4c5aa..590abd701df3fe4ef81043422e859b6b53988128 100644
+index fafc17c6ec23a4c4e4308df790ca7ff098ef3c5b..6d26cac84ec5e0c1b5be0a1d46595aae17192014 100644
 --- a/chrome/common/BUILD.gn
 +++ b/chrome/common/BUILD.gn
 @@ -90,6 +90,7 @@ source_set("channel_info") {
@@ -26,7 +26,7 @@ index f3d81a8e946f27e7a6e63cf9442c36514bd4c5aa..590abd701df3fe4ef81043422e859b6b
  }
  
  component("chrome_features") {
-@@ -579,6 +582,7 @@ static_library("constants") {
+@@ -580,6 +583,7 @@ static_library("constants") {
      "//third_party/widevine/cdm:buildflags",
    ]
  

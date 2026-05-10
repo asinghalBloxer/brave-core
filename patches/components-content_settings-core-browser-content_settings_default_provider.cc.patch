@@ -1,5 +1,5 @@
 diff --git a/components/content_settings/core/browser/content_settings_default_provider.cc b/components/content_settings/core/browser/content_settings_default_provider.cc
-index 06cb7371d3f0480748fbfcca2859fe5fe841e787..90ed5fd28574b1459177361b8bc641204e705743 100644
+index ff6895bdcd81b9ecd0e1754b3f5084be7102e8e6..deeb7390807b6e3e147d6ce73fc58f5e83dcece7 100644
 --- a/components/content_settings/core/browser/content_settings_default_provider.cc
 +++ b/components/content_settings/core/browser/content_settings_default_provider.cc
 @@ -390,6 +390,7 @@ void DefaultProvider::OnPreferenceChanged(const std::string& name) {

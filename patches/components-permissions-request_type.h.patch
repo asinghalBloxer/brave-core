@@ -1,8 +1,8 @@
 diff --git a/components/permissions/request_type.h b/components/permissions/request_type.h
-index 58cfbf485a12a3a3c5cc0bc5e4b822e88897a2a9..e047cafd23ad851ee75c9c22f84d35ef67a8c0a3 100644
+index daab7073105e815bf2e55c6809adbe413be3a1bf..f860377e3f5a6d48377b2ded5d0d30aae3d189c6 100644
 --- a/components/permissions/request_type.h
 +++ b/components/permissions/request_type.h
-@@ -64,6 +64,14 @@ enum class RequestType {
+@@ -65,6 +65,14 @@ enum class RequestType {
  #endif
    kSensors,
    kStorageAccess,

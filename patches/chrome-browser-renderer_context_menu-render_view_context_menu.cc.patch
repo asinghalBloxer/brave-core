@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/renderer_context_menu/render_view_context_menu.cc b/chrome/browser/renderer_context_menu/render_view_context_menu.cc
-index 8a04f3c8760b93724c803bcffb3be9c5457f7d2d..f9b2de10bacdcca29391e36767ee38afc04915c4 100644
+index e353113c2a31848b0275eaffed8d04b71fa7e623..db9688148e13bd4a63964425ed425cb3625fe12a 100644
 --- a/chrome/browser/renderer_context_menu/render_view_context_menu.cc
 +++ b/chrome/browser/renderer_context_menu/render_view_context_menu.cc
 @@ -2538,6 +2538,7 @@ void RenderViewContextMenu::AppendSearchProvider() {

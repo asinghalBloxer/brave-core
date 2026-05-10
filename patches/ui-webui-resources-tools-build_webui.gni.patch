@@ -1,5 +1,5 @@
 diff --git a/ui/webui/resources/tools/build_webui.gni b/ui/webui/resources/tools/build_webui.gni
-index 4b2eaadc7f4b268f1c8102a318be3bc2137a0160..c749676aa17856ba6ed67d7a6e00fa5bdd437d23 100644
+index 451b93cf9078696ee12b4d52358a49367b9a2582..d5f2dcdb54444980e4211c0bcb9bf799b0fc7c59 100644
 --- a/ui/webui/resources/tools/build_webui.gni
 +++ b/ui/webui/resources/tools/build_webui.gni
 @@ -225,6 +225,7 @@ template("build_webui") {
@@ -27,7 +27,7 @@ index 4b2eaadc7f4b268f1c8102a318be3bc2137a0160..c749676aa17856ba6ed67d7a6e00fa5b
        if (is_ash_webui) {
          enable_web_component_missing_deps = false
        }
-@@ -630,6 +632,7 @@ template("build_webui") {
+@@ -631,6 +633,7 @@ template("build_webui") {
          "//ui/webui/resources/cr_components/searchbox",
          "//ui/webui/resources/cr_elements",
          "//ui/webui/resources/js",
@@ -35,7 +35,7 @@ index 4b2eaadc7f4b268f1c8102a318be3bc2137a0160..c749676aa17856ba6ed67d7a6e00fa5b
        ]
  
        if (is_android) {
-@@ -854,7 +857,7 @@ template("build_webui") {
+@@ -855,7 +858,7 @@ template("build_webui") {
    }
  
    if (!generate_grdp) {

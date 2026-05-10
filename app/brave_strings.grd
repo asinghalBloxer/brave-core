@@ -2927,10 +2927,6 @@ Brave is unable to recover your settings.
       <message name="IDS_GLIC_CONTEXTUAL_CUEING_ANNOUNCEMENT" desc="Polite announcement that happens when a contextual nudge is shown next to the Glic button." translateable="false">
         To open Gemini in Brave, press <ph name="GLOBAL_HOTKEY">$1<ex>⌘+G</ex></ph>
       </message>
-      <!-- Variant of the label on the Gemini button in the tabstrip-->
-      <message name="IDS_GLIC_BUTTON_ENTRYPOINT_ASK_BROWSER_LABEL" desc="Label on the button used to open Gemini in Brave.">
-        Ask Brave
-      </message>
 
       <!-- UNO Promo strings for extensions -->
       <if expr="enable_extensions">
@@ -3087,7 +3083,7 @@ Brave is unable to recover your settings.
 
       <!-- JS optimizations bubble -->
       <message name="IDS_JS_OPTIMIZATION_BUBBLE_BODY_NON_POLICY_BODY" desc="Body text for the JavaScript optimization bubble when disabled for other reasons.">
-        Brave turns off JavaScript optimization when you visit a site for the first time.
+        For security, Brave turns off JavaScript optimization when you visit a site for the first time.
 
 If this page isn’t working as expected, try allowing optimization.
       </message>

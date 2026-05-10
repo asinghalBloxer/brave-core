@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/BUILD.gn b/chrome/browser/BUILD.gn
-index 98274751675aa90b49bfa8bcbb8a60c4a38dd3b3..0085801fabfca5e0ecc2656884f5315df7a75ac6 100644
+index 0bed010739ac9d3cbaa9bcf7c8dfbe042ad3571f..f9b9b11bc2a475808ce05c709f11b19a90108214 100644
 --- a/chrome/browser/BUILD.gn
 +++ b/chrome/browser/BUILD.gn
 @@ -1654,6 +1654,7 @@ static_library("browser") {
@@ -10,7 +10,7 @@ index 98274751675aa90b49bfa8bcbb8a60c4a38dd3b3..0085801fabfca5e0ecc2656884f5315d
  
    if (enable_webui_ntp) {
      deps += [
-@@ -5088,6 +5089,7 @@ group("browser_public_dependencies") {
+@@ -5090,6 +5091,7 @@ group("browser_public_dependencies") {
        "//components/offline_pages/core/background:background_offliner",
      ]
    }

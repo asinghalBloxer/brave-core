@@ -94,6 +94,7 @@ source_set("unit_tests") {
     "//brave/components/brave_user_agent/common",
     "//brave/components/geolocation",
     "//brave/components/l10n/common:test_support",
+    "//brave/components/query_filter/browser/test:test_support",
     "//brave/components/query_filter/common",
     "//brave/components/static_redirect_helper",
     "//chrome/browser/prefs",

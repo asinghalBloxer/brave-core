@@ -1,5 +1,5 @@
 diff --git a/components/omnibox/browser/BUILD.gn b/components/omnibox/browser/BUILD.gn
-index e3769976d70686c8ce20f5f0ee13c1a31d895ec4..5c69c3b5fe53b49c1c4e9284a43c2722b102eed4 100644
+index e3769976d70686c8ce20f5f0ee13c1a31d895ec4..cbd9858b1f18464f374d591264c7ddce5ed76888 100644
 --- a/components/omnibox/browser/BUILD.gn
 +++ b/components/omnibox/browser/BUILD.gn
 @@ -330,6 +330,7 @@ static_library("browser") {
@@ -14,7 +14,7 @@ index e3769976d70686c8ce20f5f0ee13c1a31d895ec4..5c69c3b5fe53b49c1c4e9284a43c2722
      "//third_party/tflite_support:tflite_support_proto",
      "//url",
    ]
-+  public_deps += brave_components_omnibox_browser_public_deps.
++  public_deps += brave_components_omnibox_browser_public_deps
  
    deps = [
      "//build:branding_buildflags",

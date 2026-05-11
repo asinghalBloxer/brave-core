@@ -23,7 +23,7 @@ replace = '\1\n  sources += brave_components_omnibox_browser_sources'
 description = 'Append Brave public deps right after public_deps'
 re_pattern = '(static_library\("browser"\).*?public_deps\s*=\s*\[.*?\])'
 re_flags = ['DOTALL']
-replace = '\1\n  public_deps += brave_components_omnibox_browser_public_deps.'
+replace = '\1\n  public_deps += brave_components_omnibox_browser_public_deps'
 
 [[substitution]]
 description = 'Append Brave deps right after deps declaration.'
